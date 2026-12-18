@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo coach</title>
+<meta name="claude:search" content="A phone photography coach for a Galaxy S24, an iPhone 12 and an iPhone 16. Pick a scene for lens and framing steps, check a photo's camera settings, blown highlights and tilt, get a critique and a suggested edit to save, compare shots to pick the best, practise with drills and follow golden-hour times. Film-box yellow design. Also: camera guide, photo critique, photo editor, golden hour calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e1b26);--ink:light-dark(#1b1820,#f4f1f6);--mute:light-dark(#5c5764,#b9b3c4);--soft:light-dark(#f2f1f4,#2b2736);--line:light-dark(#d9d6de,#443e53);--y:light-dark(#ffcf1f,#efbf17);--on:#1b1820;--red:#c9251a;--rt:light-dark(#b81f15,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.y{background:var(--y);color:var(--on)}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px);letter-spacing:-.02em}h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em}h3{font-size:18px;line-height:1.25}
+p{margin:0;max-width:66ch}ol,ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,select,textarea,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;cursor:pointer;border:0;border-radius:6px;background:none;padding:0 16px;font-weight:650}
+:focus-visible{outline:3px solid #1763d6;outline-offset:2px}
+.go{background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.go:disabled{opacity:.6;cursor:default}
+.ghost{box-shadow:inset 0 0 0 2px currentColor;display:inline-flex;align-items:center;text-decoration:none}
+[hidden]{display:none!important}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:2px solid var(--on);border-radius:8px;overflow:hidden}
+.seg button{border-radius:0;color:var(--on);padding:0 12px;font-size:15px}.seg [aria-pressed=true]{background:var(--on);color:#fff}
+header.band{padding-bottom:10px;padding-top:20px}
+nav{position:sticky;top:0;margin-top:-1px;z-index:5;background:var(--y);color:var(--on);padding-inline:max(5vw,16px);border-bottom:2px solid var(--on)}
+nav .in{display:flex;gap:clamp(14px,4vw,32px)}
+nav a{text-decoration:none;font-weight:650;padding:11px 0 8px;border-bottom:5px solid transparent;white-space:nowrap}
+nav a[aria-current]{border-color:var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px 18px;scrollbar-width:none}
+.chips button{flex:none;border:2px solid var(--on);border-radius:99px}.chips [aria-pressed=true]{background:var(--on);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.vf{background:var(--on);border-radius:14px;padding:10px;color:#fff}
+.vf svg{display:block;width:100%;border-radius:6px}
+.zoom{display:flex;justify-content:center;gap:8px;padding:12px 0 4px}
+.zoom span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#3a3643;font-weight:600;font-size:14px}
+.zoom .on{background:var(--y);color:var(--on);font-weight:800}
+.cap{font-size:14px;text-align:center;padding:2px 8px 6px;max-width:none}
+.sun{display:inline-block;font-size:15px;font-weight:650;margin-bottom:10px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 10px}
+.pick button{border:2px solid var(--on);display:grid;padding:6px 8px;text-align:left;line-height:1.2;color:var(--on)}
+.pick button b{font-size:14px}.pick span{font-size:13px}.pick [aria-pressed=true]{background:var(--on);color:#fff}
+.r3{font-weight:800}
+.grab{margin:0 0 16px}
+.st{counter-reset:s;display:grid;gap:12px}
+.st li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.st li::before{content:counter(s);font-weight:800;font-size:20px;line-height:1.2;font-stretch:118%}
+.avoid{margin-top:18px;padding-top:14px;border-top:2px solid currentColor}
+.hab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px 28px;margin-top:22px}
+.hab p,.mute{color:var(--mute)}.y .mute,.y .note{color:#4a4452}.y{--line:#1b182040}.hab p{margin-top:4px;font-size:15px}
+.drop{display:grid;place-items:center;text-align:center;gap:14px;min-height:340px;border:3px dashed var(--on);border-radius:14px;padding:28px 20px}
+.drop.over{background:#fff6}
+.drop svg{width:min(240px,64%);border-radius:8px;box-shadow:0 0 0 8px #fff,0 8px 0 8px #0002;margin:8px 0 14px;transform:rotate(-2deg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.banner{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--on);color:#fff;border-radius:10px;padding:10px 10px 10px 16px;margin-bottom:16px}
+.banner button{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.photo{position:relative;background:var(--on);border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.photo>div{position:relative;max-width:100%;line-height:0}
+.photo canvas{display:block;max-width:100%;max-height:68vh;width:auto;height:auto}
+.photo .lay{position:absolute;inset:0;width:100%;height:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools button{border:2px solid currentColor;padding:0 13px;font-size:15px}.tools [aria-pressed=true]{background:var(--on);color:#fff;border-color:var(--on)}
+label{font-weight:650;display:block;margin-bottom:5px}
+select,textarea,input[type=number],input[type=date]{width:100%;background:#fff;color:#1b1820;border:2px solid var(--on);border-radius:6px;padding:10px 12px;min-height:46px}
+textarea{resize:vertical;min-height:72px}
+.f{margin-bottom:14px}.note{font-size:14px;margin-top:10px}
+.chk{display:flex;gap:6px;align-items:center;font-weight:400;margin:4px 0 12px;cursor:pointer}
+.glance{display:grid;gap:12px;margin:6px 0 20px}
+.glance li{display:grid;grid-template-columns:14px 1fr;gap:10px}
+.glance li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--on);opacity:.35;margin-top:5px}
+.glance li.w::before{background:var(--red);opacity:1}
+.glance p{font-size:15px}
+.set{font-variant-numeric:tabular-nums;font-weight:650;margin-bottom:12px}
+.hist{display:block;width:100%;height:70px;margin:2px 0}
+.ends{display:flex;justify-content:space-between;font-size:13px}
+.fix{font-size:clamp(24px,3.4vw,34px);font-weight:800;font-stretch:118%;line-height:1.1;margin:6px 0 10px;color:var(--rt)}
+.res{display:grid;gap:24px}.res h3{margin-bottom:8px}
+.goal{border:2px solid var(--ink);border-radius:10px;padding:12px 14px}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
+.sc li span{display:block;font-size:14px}.dots{display:flex;gap:4px;margin-top:4px}.dots i{flex:1;height:8px;border-radius:2px;background:var(--soft)}.dots .on{background:var(--red)}
+.ed{display:grid;gap:12px}
+.ed label{display:grid;grid-template-columns:96px 1fr 40px;gap:10px;align-items:center;font-weight:600;margin:0}
+.ed output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.oneline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 32px;margin-top:20px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.cmp figure{margin:0;display:grid;gap:8px}
+.cmp .photo canvas{max-height:300px}
+.tag{position:absolute;left:8px;top:8px;background:var(--y);color:var(--on);font-weight:800;border-radius:99px;padding:2px 10px;line-height:1.6;font-size:14px}
+.tag.win{background:var(--red);color:#fff}
+.film{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;background:var(--on);padding:15px 8px;border-radius:6px;margin:18px 0 26px;position:relative}
+.film::before,.film::after{content:"";position:absolute;left:8px;right:8px;height:5px;background:repeating-linear-gradient(90deg,#fff 0 7px,transparent 7px 16px)}.film::before{top:5px}.film::after{bottom:5px}
+.film i{aspect-ratio:3/4;background:#4a4554;border-radius:2px}.film .d{background:var(--y)}.film .n{background:#fff}
+.dr{border-top:1px solid var(--line)}
+.dr li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.dr p{color:var(--mute);font-size:15px;margin-top:3px}
+.dr label{margin:0;cursor:pointer;padding-top:9px}
+.dr .sub{font-size:14px;padding:0 12px;min-height:40px;margin-top:3px}
+input[type=checkbox]{appearance:none;width:30px;height:30px;margin:7px;border:2px solid var(--ink);border-radius:6px;cursor:pointer;display:grid;place-items:center;flex:none}
+input[type=checkbox]:checked{background:var(--red);border-color:var(--red)}
+input[type=checkbox]:checked::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.chk input[type=checkbox]{width:24px;height:24px;margin:0}.chk input:checked::after{width:6px;height:12px}
+.bars{display:grid;gap:12px;margin:16px 0 8px}.bars li{display:grid;grid-template-columns:104px 1fr 64px;gap:10px;align-items:center}
+.bars b{display:block;height:16px;background:var(--red);border-radius:2px}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.chart{display:block;width:100%;height:180px;margin-top:8px}
+.log{margin-top:16px}.log li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.log img{width:64px;height:48px;object-fit:cover;border-radius:4px;display:block}
+.log p{font-size:14px;color:var(--mute)}.log button{font-size:14px;padding:0 8px;text-decoration:underline}
+.lens{margin:26px 0 8px;display:grid;gap:30px}
+.ax{position:relative;height:68px;border-top:4px solid var(--on);margin:34px 30px 0 30px}
+.ax span{position:absolute;top:-14px;transform:translateX(-50%);text-align:center;font-size:13px;line-height:1.25;white-space:nowrap}
+.ax i{display:block;width:24px;height:24px;border-radius:50%;background:var(--red);margin:0 auto 5px}.ax .c i{background:var(--y);box-shadow:inset 0 0 0 4px var(--red)}
+.ax b{display:block;font-size:15px}
+table{border-collapse:collapse;width:100%;margin-top:16px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:14px}
+td.b{font-weight:800;color:var(--rt)}
+.tl{display:flex;height:56px;border-radius:8px;overflow:hidden;position:relative;margin-top:18px}
+.tl i{height:100%}.tl .now{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red);box-shadow:0 0 0 2px #fff}
+.ticks{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px 22px;margin-top:22px}
+.times b{display:block;font-size:22px;font-stretch:112%;font-variant-numeric:tabular-nums}
+.times span{font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 30px;margin-top:20px}
+.lt p{color:var(--mute);font-size:15px;margin-top:4px}
+.city{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px 14px;align-items:end;max-width:640px}
+.pm{display:flex;gap:6px}.pm button{border:2px solid var(--on);color:var(--on);flex:none}
+.coords{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin-top:10px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}nav .in{justify-content:space-between;gap:8px}nav a{font-size:15px}.film{grid-template-columns:repeat(8,1fr);row-gap:8px}.drop{min-height:280px}.sc{grid-template-columns:repeat(2,minmax(0,1fr))}.city{grid-template-columns:minmax(0,1fr)}.dr li{grid-template-columns:44px 1fr}.dr .sub{grid-column:2;justify-self:start}}
+@media(min-width:761px){.stick{position:sticky;top:64px}}
+@media(prefers-reduced-motion:no-preference){.zoom span,.chips button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band y"><div class="in top"><h1>Photo coach</h1>
+<div class="seg" role="group" aria-label="Which phone are you using?"><button id="ph-s" data-p="s">Galaxy S24</button><button id="ph-i" data-p="i">iPhone 12</button><button id="ph-i16" data-p="i16">iPhone 16</button></div></div></header>
+<nav aria-label="Sections"><div class="in"><a href="#shoot">Shoot</a><a href="#check">Check</a><a href="#practice">Practice</a><a href="#light">Light</a><a href="#phones">Phones</a></div></nav>
+<main>
+
+<section id="v-shoot" aria-label="Shoot">
+<div class="band y"><div class="in">
+<div class="chips" id="chips" role="group" aria-label="What are you shooting?"></div>
+<div class="two"><div class="vf" id="vf"></div><div id="how" aria-live="polite"></div></div>
+</div></div>
+<div class="band"><div class="in"><h2>Five seconds before every shot</h2>
+<ol class="hab">
+<li><h3>Wipe the lens</h3><p>Pocket grease causes haze and streaky lights. A soft cloth or clean cotton is enough.</p></li>
+<li><h3>Find the light</h3><p>See where it comes from. Turn the subject, or walk around them, until it falls across the face.</p></li>
+<li><h3>Check the edges</h3><p>Run your eye around the frame. Step sideways to lose poles, bags and bright spots.</p></li>
+<li><h3>Tap, then darken</h3><p>Tap the subject to focus. Lower brightness until the bright areas show detail.</p></li>
+<li><h3>Take three</h3><p>One as you see it, one closer, one lower. Choose later on a bigger screen.</p></li>
+</ol></div></div>
+</section>
+
+<section id="v-check" aria-label="Check" hidden>
+<div class="band y"><div class="in">
+<input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="file" accept="image/*" multiple hidden>
+<div class="banner" id="dban" hidden><span id="dtxt"></span><button id="dx">Stop checking against it</button></div>
+<div class="drop" id="drop"><div id="dropart" style="display:contents"></div><h2>Check a photo, or pick the best of a few</h2><p id="dmsg">Add one photo to see its camera settings, bright spots, tilt and sharpness, then get a critique and a suggested edit. Add two to four of the same scene and Claude picks the strongest.</p><div class="row"><button class="go" id="take">Take a photo</button><button class="ghost" id="pick">Choose photos</button></div></div>
+
+<div class="two" id="work" hidden>
+<div class="stick"><div class="photo"><div><canvas id="cv"></canvas><canvas id="ck" class="lay" hidden></canvas><svg id="ov" class="lay" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+<div class="tools" id="olay"><button data-o="grid">Thirds</button><button data-o="clip">Too bright or dark</button><button data-o="det">Sharpest area</button><button data-o="lvl" hidden>Level</button><button data-o="crop" hidden>Suggested crop</button></div>
+<div class="tools"><button id="again">Another photo</button><button id="edopen">Edit it</button></div>
+<div id="edit" hidden style="margin-top:22px"><h3 style="margin-bottom:12px">Edit</h3><div class="ed" id="sliders"></div>
+<label class="chk" id="cropl" hidden><input type="checkbox" id="usecrop"> Use the suggested crop</label>
+<div class="tools"><button id="hold">Hold to see the original</button><button id="ereset">Reset</button><button class="go" id="save" style="border:0" hidden>Save a copy</button></div><p class="note" id="emsg"></p></div>
+</div>
+<div><div id="glance"></div>
+<div class="f"><label for="scene">What is it?</label><select id="scene"></select></div>
+<div class="f"><label for="intent">What were you going for? (optional)</label><textarea id="intent" maxlength="300" placeholder="My sister laughing, with the fort behind her"></textarea></div>
+<label class="chk"><input type="checkbox" id="thumb"> Keep a small thumbnail in my practice log</label>
+<div class="tools" style="margin:0"><button class="go" id="ask" style="border:0">Critique this photo</button><button id="stop" hidden>Stop</button></div>
+<p class="note" id="msg" role="status">A small copy goes to Claude and uses your Claude plan. Location data is removed first.</p>
+<button class="ghost" id="copy" hidden style="margin-top:10px">Copy the question</button></div>
+</div>
+
+<div id="many" hidden><div class="cmp" id="cmp"></div>
+<div class="tools" style="margin-top:16px"><button class="go" id="best" style="border:0">Pick the best</button><button id="again2">Other photos</button><button id="stop2" hidden>Stop</button></div>
+<p class="note" id="msg2" role="status">Photos of the same scene work best. Small copies go to Claude.</p><div id="bestout" style="margin-top:16px"></div></div>
+</div></div>
+<div class="band" id="out" hidden><div class="in"><div id="res" class="res" aria-live="polite"></div></div></div>
+<div class="band"><div class="in"><h2>Edit in one minute, in this order</h2>
+<ol class="oneline">
+<li><h3>Straighten and crop</h3><p class="mute">Level the horizon first. Then cut anything at the edges that isn't helping.</p></li>
+<li><h3>Highlights down</h3><p class="mute">Brings back sky and skin shine. Around a third of the slider is usually plenty.</p></li>
+<li><h3>Shadows up, a little</h3><p class="mute">Stop before dark areas turn grey. Some black gives the photo weight.</p></li>
+<li><h3>Warmth</h3><p class="mute">Judge it on skin or something white. Indoor bulbs often need cooling down.</p></li>
+<li><h3>Contrast, then vibrance</h3><p class="mute">Small moves. Vibrance is gentler on skin than saturation.</p></li>
+<li><h3>Compare and walk away</h3><p class="mute">Hold to see the original. If the edit is the first thing you notice, halve it.</p></li>
+</ol></div></div>
+</section>
+
+<section id="v-practice" aria-label="Practice" hidden>
+<div class="band y"><div class="in"><h2 id="pt"></h2><div class="film" id="film" aria-hidden="true"></div><div class="two" id="today"></div></div></div>
+<div class="band"><div class="in two"><div><h2 style="margin-bottom:16px">All 16 drills</h2><ol class="dr" id="drills"></ol></div>
+<div><h2>Your skills</h2><div id="skills"></div><h2 style="margin-top:34px">Critique log</h2><div id="trend"></div></div></div></div>
+</section>
+
+<section id="v-light" aria-label="Light" hidden>
+<div class="band y"><div class="in"><h2 id="lh">Good light today</h2>
+<div class="city" style="margin-top:16px"><div><label for="city">Where are you?</label><select id="city"></select></div>
+<div><label for="day">Day</label><div class="pm"><button id="dprev" aria-label="Previous day">‹</button><input type="date" id="day"><button id="dnext" aria-label="Next day">›</button></div></div></div>
+<div class="coords" id="coords" hidden><div><label for="lat">Latitude</label><input type="number" id="lat" step="0.01" min="-66" max="66"></div><div><label for="lon">Longitude</label><input type="number" id="lon" step="0.01" min="-180" max="180"></div></div>
+<div class="tl" id="tl" role="img"></div><div class="ticks"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span></div>
+<div class="key"><span><i style="background:#1e1b3a"></i>Night</span><span><i style="background:#3b5bdb"></i>Blue hour</span><span><i style="background:#ffa21a"></i>Golden hour</span><span><i style="background:#9fd8ff"></i>Day</span></div>
+<div class="times" id="times"></div><p class="note">Times are in this device's time zone, and are within a few minutes. Hills and buildings make sunset earlier where you stand.</p></div></div>
+<div class="band"><div class="in"><h2>Read the light, then choose the shot</h2>
+<ul class="lt">
+<li><h3>Hard midday sun</h3><p>Deep shadows under eyes and noses. Move people into shade, put the sun behind them, or shoot buildings and bold colour instead.</p></li>
+<li><h3>Open shade</h3><p>The shade of a building with open sky in front. Soft and even, the best everyday portrait light. Keep the bright background out of the frame.</p></li>
+<li><h3>Cloudy day</h3><p>A giant softbox. Colours look rich and skin looks smooth. Leave the white sky out, or it will burn out.</p></li>
+<li><h3>Window light</h3><p>Put the window to one side of the subject and turn off room lights. Step closer to the window for softer light.</p></li>
+<li><h3>Golden hour</h3><p>Low, warm and directional. Shoot across it for texture, into it for glow, or with it behind you for warm faces.</p></li>
+<li><h3>Blue hour</h3><p>The minutes after sunset when the sky is deep blue and lights are on. Buildings and streets look best. Brace the phone.</p></li>
+<li><h3>Night streets</h3><p>Find pools of light, such as a shop front or a street lamp, and put people in them. Darken the exposure so lights keep colour.</p></li>
+</ul></div></div>
+</section>
+
+<section id="v-phones" aria-label="Phones" hidden>
+<div class="band y"><div class="in"><h2>Where each phone is strongest</h2>
+<div class="lens" id="lens"></div></div></div>
+<div class="band"><div class="in two"><div><h2>Which phone for which shot</h2><table class="stack"><thead><tr><th>Scene</th><th>Galaxy S24</th><th>iPhone 12</th><th>iPhone 16</th></tr></thead><tbody id="ptab"></tbody></table><p class="note mute">My judgement from each phone's lenses. Best gets the bold red.</p></div>
+<div><h2 id="sut" style="margin-bottom:16px"></h2><ul class="dr" id="sul"></ul><p class="note mute">Menu names shift a little between software versions.</p><div id="side" style="margin-top:30px"></div></div></div></div>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('pc-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pc-'+k,JSON.stringify(v))}catch{}}};
+const PK=['s','i','i16'],PH={s:'Galaxy S24',i:'iPhone 12',i16:'iPhone 16'},ZL={s:['.6','1x','2x','3x'],i:['.5','1x'],i16:['.5','1x','2x']};
+const LENS={s:[[13,'.6','Ultra-wide'],[24,'1x','Main, best in the dark'],[48,'2x','Crop of main',1],[67,'3x','Telephoto']],i:[[13,'.5','Ultra-wide'],[26,'1x','Main, best in the dark']],i16:[[13,'.5','Ultra-wide and macro'],[26,'1x','48 MP main'],[52,'2x','Crop of main',1]]};
+const MAIN={s:24,i:26,i16:26};
+const KIT={s:'Galaxy S24: 0.6x ultra-wide (13 mm), 1x 50 MP main (24 mm, f/1.8), 2x crop of the main sensor, 3x telephoto (67 mm). Modes: Portrait, Night, Pro (manual shutter and ISO), Expert RAW.',
+i:'iPhone 12: 0.5x ultra-wide (13 mm, f/2.4) and 1x main (26 mm, f/1.6) only. No telephoto: anything past 1x is digital zoom. Night mode is automatic. No manual shutter in the built-in Camera app.',
+i16:'iPhone 16: 0.5x ultra-wide (13 mm, f/2.2, does macro), 1x 48 MP main (26 mm, f/1.6, sensor-shift stabilisation), 2x crop of the main sensor (52 mm). Camera Control button adjusts Exposure, Depth, Zoom, Styles and Tone. Portrait at 1x or 2x, with focus changeable afterwards. Photographic Styles. Night mode is automatic.'};
+const SK={light:'Light',composition:'Framing',background:'Background',exposure:'Brightness',focus:'Focus',timing:'Timing'},SKK=Object.keys(SK);
+const RT={3:'Best',2:'Good',1:'OK'};
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+
+const SC=[
+{k:'people',n:'People',f:[227,68,84,84],cap:'Eyes on the upper line, light from one side',r:{s:3,i:1,i16:2},pw:'The S24\'s 3x lens keeps faces in natural proportion. The iPhone 16 at 2x is a close second.',z:{s:'3x',i:'1x',i16:'2x'},
+ st:[{s:'Open Portrait and pick 3x. In a small room, use 2x.',i:'Open Portrait and stand about 2 m away. Closer than that, 1x stretches noses.',i16:'Open Portrait and pick 2x. You can change the focus point later in Photos.'},'Turn them so window light or open shade falls across one side of the face.','Move them a few steps away from the wall. Distance is what blurs it.',{s:'Tap the nearer eye, then lower brightness a touch.',i:'Tap the nearer eye, then drag the sun icon down a touch.',i16:'Tap the nearer eye. Light double-press Camera Control, choose Exposure and slide it down a touch.'}],
+ why:'Soft light from the side shows the shape of a face, and a distant background makes them stand out.',no:'Midday sun from above. It puts shadows in the eye sockets, so move to shade.',
+ a:`<defs><linearGradient id="p1" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe3a1"/><stop offset="1" stop-color="#5fa7a0"/></linearGradient><clipPath id="pf"><path d="M232 100q0-46 38-46t38 46q0 30-14 46-12 13-24 13t-24-13q-14-16-14-46z"/></clipPath></defs><rect width="400" height="300" fill="url(#p1)"/><g fill="#fff" opacity=".28"><circle cx="60" cy="70" r="40"/><circle cx="130" cy="36" r="26"/><circle cx="366" cy="80" r="34"/><circle cx="104" cy="150" r="20"/></g><path d="M0 210q90-34 180-10t220-14v114H0z" fill="#3d8580"/><path d="M222 112q-10-76 48-78 60 2 50 80-2 46 10 66H214q12-30 8-68z" fill="#2a1c22"/><path d="M252 140h36v48h-36z" fill="#a5633f"/><path d="M150 300q4-92 92-118 28 22 58 0 84 24 92 118z" fill="#d3372a"/><path d="M300 182q84 24 92 118h-70q10-70-22-118z" fill="#9e211a"/><g clip-path="url(#pf)"><rect x="220" y="40" width="100" height="130" fill="#d08a5c"/><path d="M280 50h50v120h-60q22-50 10-120z" fill="#a5633f"/></g><path d="M230 104q2-48 40-54 34 4 40 52-18-10-28-30-18 26-52 32z" fill="#2a1c22"/><path d="M249 104q6-5 13 0M279 104q6-5 13 0" stroke="#2a1c22" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M257 134q13 10 26 0" stroke="#7c2c22" stroke-width="4" fill="none" stroke-linecap="round"/>`},
+{k:'food',n:'Food',f:[150,92,74,74],cap:'Straight above, crop into the plate, window to the left',r:{s:2,i:2,i16:3},pw:'The iPhone 16\'s 2x lets you stand back so your shadow stays off the plate, and macro covers close detail.',z:{s:'2x',i:'1x',i16:'2x'},
+ st:['Sit by a window and switch off the ceiling light, so there is one colour of light.',{s:'Use 2x, from straight above or at about 45 degrees for tall food.',i:'Stay at 1x, 30 to 40 cm away, and crop later.',i16:'Use 2x, from straight above or at about 45 degrees. Move in at 1x for macro detail.'},'Let the plate run off one edge. It looks closer and fuller.','Tap the food and brighten a touch. White plates make the camera go dark.'],
+ why:'Light from the side shows texture, and a tight crop makes food look generous.',no:'Flash and ceiling lights. They flatten the food and add greasy glare.',
+ a:`<rect width="400" height="300" fill="#a4502f"/><g stroke="#8b4026" stroke-width="3">${rep(6,i=>`<path d="M0 ${26+i*52}h400"/>`)}</g><path d="M0 0h150L20 300H0z" fill="#ffd9a0" opacity=".25"/><circle cx="246" cy="178" r="152" fill="#5e2815" opacity=".55"/><circle cx="232" cy="166" r="150" fill="#c3ccd3"/><circle cx="232" cy="166" r="137" fill="#e4e9ec"/><path d="M232 29a137 137 0 0 1 0 274q70-40 70-137T232 29z" fill="#ced6db"/><circle cx="187" cy="129" r="45" fill="#98a4ad"/><circle cx="184" cy="125" r="42" fill="#d8dfe3"/><circle cx="184" cy="125" r="35" fill="#f0a818"/><path d="M160 116q14-16 32-12" stroke="#ffe08a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M188 132l14-8M176 136l8 8" stroke="#3f7a30" stroke-width="5" stroke-linecap="round"/><circle cx="285" cy="111" r="42" fill="#98a4ad"/><circle cx="282" cy="107" r="39" fill="#d8dfe3"/><circle cx="282" cy="107" r="32" fill="#b3261c"/><circle cx="274" cy="100" r="9" fill="#f7efe0"/><circle cx="293" cy="114" r="8" fill="#f7efe0"/><circle cx="325" cy="187" r="35" fill="#98a4ad"/><circle cx="322" cy="184" r="32" fill="#d8dfe3"/><circle cx="322" cy="184" r="26" fill="#4e8a35"/><ellipse cx="246" cy="222" rx="54" ry="40" fill="#fffdf6"/><path d="M220 214l14 5M246 202l12 8M262 226l14-5M236 238l14 3" stroke="#d8d2c2" stroke-width="4" stroke-linecap="round"/><path d="M110 190q40-34 84 2-4 60-50 62-36-18-34-64z" fill="#d89a55"/><g fill="#9c5c28"><circle cx="138" cy="200" r="6"/><circle cx="162" cy="214" r="8"/><circle cx="142" cy="230" r="5"/></g>`},
+{k:'views',n:'Landscapes',f:[108,176,52,52],cap:'Horizon on a line, something close in front',r:{s:3,i:2,i16:2},pw:'The S24\'s 3x stacks distant hills together. For wide views, any of the three will do.',z:{s:'3x',i:'.5',i16:'1x'},
+ st:['Go in the first or last hour of sun. Low light gives hills their shape.','Put something close in front, such as a rock, a boat or a path.','Keep the horizon level and on a third line, not through the middle.',{s:'Try 3x on distant layers before you reach for .6.',i:'Use .5 only with something interesting close to you.',i16:'Try 2x on distant layers. Use .5 only with something close.'}],
+ why:'Something in the foreground gives depth, and low sun gives texture.',no:'A wide lens with nothing in front. Everything ends up tiny and far away.',
+ a:`<defs><linearGradient id="l1" x2="0" y2="1"><stop stop-color="#5fb4e6"/><stop offset="1" stop-color="#fde3c0"/></linearGradient><linearGradient id="l2" x2="0" y2="1"><stop stop-color="#8fc4d6"/><stop offset="1" stop-color="#1f6b8c"/></linearGradient></defs><rect width="400" height="300" fill="url(#l1)"/><path d="M0 92l50-34 40 22 64-52 66 50 44-24 60 34 76-30v80H0z" fill="#9db8d2"/><path d="M154 28l66 50-40 10z" fill="#7f9dbd"/><path d="M0 104q60-30 130-8t150-18 120 8v40H0z" fill="#5b86a3"/><path d="M0 112q80-16 160-4t240-12v12H0z" fill="#2f5f72"/><path d="M0 100h400v200H0z" fill="url(#l2)"/><path d="M0 100h400" stroke="#fff6e3" stroke-width="2"/><g stroke="#d9eef2" stroke-width="3" opacity=".6" stroke-linecap="round"><path d="M220 128h70M310 144h50M40 134h60M250 176h90M200 226h70M300 250h70"/></g><path d="M62 214q72 14 150-10-10 40-44 44H98q-30-6-36-34z" fill="#c9251a"/><path d="M62 214q72 14 150-10l-4 12q-74 20-142 8z" fill="#ffcf1f"/><path d="M70 252h110" stroke="#134a63" stroke-width="7" stroke-linecap="round" opacity=".6"/><path d="M134 212v-74" stroke="#4a2a1a" stroke-width="5"/><path d="M138 140q36 28 34 62l-34 6z" fill="#fff4dc"/>`},
+{k:'sunset',n:'Sunsets',f:[306,126,58,58],cap:'Expose for the sky, let the person go dark',r:{s:3,i:2,i16:2},pw:'At 3x on the S24, the sun looks big behind your subject. What matters most on any phone is tapping the sky.',z:{s:'3x',i:'1x',i16:'2x'},
+ st:['Tap the sky beside the sun, not the sun itself.',{s:'Slide brightness down until the colour looks deep.',i:'Drag the sun icon down until the colour looks deep.',i16:'Slide Exposure down with Camera Control until the colour looks deep.'},'Put a clear shape against the sky. Leave gaps between arms and body.','Stay 20 minutes after it sets. The colour often peaks then.'],
+ why:'Exposing for the sky keeps its colour, and the subject becomes a clean shape.',no:'Trying to keep the face bright too. Choose a silhouette, or turn them to face the sun.',
+ a:`<defs><linearGradient id="s1" x2="0" y2="1"><stop stop-color="#6a3b8f"/><stop offset=".55" stop-color="#f2603c"/><stop offset="1" stop-color="#ffcb52"/></linearGradient></defs><rect width="400" height="200" fill="url(#s1)"/><g fill="#8f3f78" opacity=".7"><path d="M20 70q60-18 130 0 40 10 80-2-30 26-90 22T20 70zM240 112q60-14 150 2-60 16-150-2z"/></g><circle cx="267" cy="192" r="36" fill="#fff0b3"/><rect y="200" width="400" height="100" fill="#8c2f4d"/><g stroke="#ffce6b" stroke-width="5" stroke-linecap="round"><path d="M238 210h58M246 224h44M234 240h62M252 256h34"/></g><path d="M0 262q120-22 240 2t160 0v40H0z" fill="#2a1230"/><g fill="#2a1230"><circle cx="133" cy="112" r="14"/><path d="M122 130q11-6 22 0l8 50-9 4 2 82h-9l-3-62-4 62h-9l3-82-9-4z"/><path d="M124 132l-30-30 5-6 34 28zM142 132l30-34 6 5-30 40z"/></g>`},
+{k:'night',n:'Night',f:[232,168,66,66],cap:'Brace the phone, keep a light in the frame',r:{s:2,i:1,i16:3},pw:'The iPhone 16\'s main camera has sensor-shift stabilisation for long Night shots. The S24 at 1x is close behind.',z:{s:'1x',i:'1x',i16:'1x'},
+ st:[{s:'Open Night under More, or use the moon icon if it appears in Photo.',i:'Night mode turns on by itself. The yellow moon shows the seconds it needs.',i16:'Night mode turns on by itself. The yellow moon shows the seconds it needs.'},'Stay at 1x. The other lenses take in less light.','Rest the phone on a wall or rail, and hold still until it finishes.','Tap a lit area and darken a touch, so lamps and signs keep their colour.'],
+ why:'A steady phone lets the camera gather light for longer without blur.',no:'Flash and digital zoom. Walk closer and use a street light instead.',
+ a:`<defs><linearGradient id="n1" x2="0" y2="1"><stop stop-color="#141a44"/><stop offset="1" stop-color="#47407f"/></linearGradient></defs><rect width="400" height="300" fill="url(#n1)"/><path d="M0 40h92v160H0zM104 78h70v122h-70zM316 22h84v178h-84z" fill="#1d1a3e"/><path d="M186 104h58v96h-58z" fill="#28245a"/><g fill="#ffd75e">${rep(12,i=>i%4==1?'':`<rect x="${12+i%3*26}" y="${56+Math.floor(i/3)*32}" width="14" height="18"/>`)}${rep(6,i=>i==2?'':`<rect x="${332+i%2*30}" y="${42+Math.floor(i/2)*42}" width="16" height="22"/>`)}<rect x="116" y="96" width="14" height="16"/><rect x="146" y="132" width="14" height="16"/></g><rect x="112" y="162" width="56" height="20" rx="3" fill="#ff4f7b"/><path d="M0 200h400v100H0z" fill="#171436"/><g opacity=".55"><path d="M116 206h48l10 70h-68z" fill="#ff4f7b"/><path d="M10 206h70l-10 50H14z" fill="#ffd75e" opacity=".5"/><path d="M248 206h42l16 90h-70z" fill="#ffdf8a"/></g><path d="M267 74l66 130H201z" fill="#ffdf8a" opacity=".28"/><path d="M290 204V66q0-12-12-12h-12" stroke="#0b0920" stroke-width="7" fill="none"/><path d="M252 54h30l8 14h-46z" fill="#0b0920"/><ellipse cx="267" cy="70" rx="17" ry="6" fill="#fff6cf"/><g fill="#c9251a"><path d="M240 146q24-26 48 0z"/></g><path d="M263 136v28" stroke="#0b0920" stroke-width="3"/><path d="M254 160q10-6 20 0l5 34h-6l-1 24h-7v-20h-3v20h-7l-1-24h-6z" fill="#0b0920"/><circle cx="264" cy="153" r="8" fill="#0b0920"/>`},
+{k:'indoor',n:'Indoor lights',f:[100,150,66,66],cap:'Let the small lights do the work',r:{s:2,i:1,i16:2},pw:'The S24 or the iPhone 16 at 1x. On the iPhone 12, stay at 1x and keep very still.',z:{s:'1x',i:'1x',i16:'1x'},
+ st:['Turn off the ceiling light. Let lamps, diyas or fairy lights do the work.','Bring faces close to the light, so it falls on them.',{s:'Stay at 1x. Lower brightness so flames keep their colour.',i:'Stay at 1x. Drag the sun down so flames keep their colour.',i16:'Stay at 1x. Slide Exposure down so flames keep their colour.'},'Brace the phone, and ask people to hold still for a second.'],
+ why:'Small warm lights create mood, and the darkness around them is part of the picture.',no:'Flash. It kills the glow and flattens faces.',
+ a:`<defs><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#2a1633"/><stop offset="1" stop-color="#4a2238"/></linearGradient><radialGradient id="g1" cx=".33" cy=".6" r=".55"><stop stop-color="#ff9e3d" stop-opacity=".6"/><stop offset="1" stop-color="#ff9e3d" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#g2)"/><g fill="#ffd36b" opacity=".3"><circle cx="300" cy="120" r="26"/><circle cx="352" cy="170" r="18"/><circle cx="250" cy="96" r="14"/><circle cx="372" cy="98" r="22"/></g><path d="M-10 34q105 62 210 26t210 8" stroke="#6b4a3a" stroke-width="2" fill="none"/>${rep(9,i=>{const x=12+i*47,y=(46+Math.sin(i*.8)*14).toFixed(1);return`<circle cx="${x}" cy="${y}" r="10" fill="#ffd36b" opacity=".3"/><circle cx="${x}" cy="${y}" r="4" fill="#fff1b8"/>`})}<rect width="400" height="300" fill="url(#g1)"/><path d="M0 214h400v86H0z" fill="#6b3a22"/><path d="M0 214h400v8H0z" fill="#8a4c2c"/>${rep(17,i=>`<circle cx="${8+i*24}" cy="${232+(i%2)*5}" r="10" fill="${i%3?'#ff9800':'#ffb300'}"/>`)}<g opacity=".55"><ellipse cx="300" cy="206" rx="22" ry="5" fill="#e0a63d"/><path d="M278 206q22 18 44 0-4 14-22 15-18-1-22-15z" fill="#c98a2b"/><path d="M300 178q9 14 4 24-4 4-8 0-5-10 4-24z" fill="#ffd36b"/></g><circle cx="133" cy="170" r="44" fill="#ffcf6b" opacity=".22"/><path d="M98 196q35 30 70 0-6 22-35 24-29-2-35-24z" fill="#c98a2b"/><path d="M98 196q35 30 70 0-30 10-70 0z" fill="#8a5a1a"/><ellipse cx="133" cy="196" rx="35" ry="7" fill="#e0a63d"/><ellipse cx="133" cy="196" rx="24" ry="4" fill="#5a3410"/><path d="M133 148q15 24 7 40-7 6-14 0-8-16 7-40z" fill="#ffd36b"/><path d="M133 166q7 13 3 21-3 3-6 0-4-8 3-21z" fill="#fff6d0"/>`},
+{k:'moving',n:'Kids and pets',f:[214,94,70,70],cap:'Their eye level, with space to run into',r:{s:2,i:1,i16:3},pw:'The iPhone 16\'s Camera Control works like a real shutter button. The S24\'s Pro mode lets you force a fast shutter.',z:{s:'1x',i:'1x',i16:'1x'},
+ st:['Find bright light first. Outdoors or beside a big window beats any setting.','Kneel until the lens is level with their eyes.',{s:'In Pro, under More, set the shutter to 1/500 or faster with ISO on auto.',i:'Hold volume-up for a burst. Turn it on in Settings → Camera first.',i16:'Hold volume-up for a burst. Turn it on in Settings → Camera first.'},'Start just before the peak moment. Keep one frame and delete the rest.'],
+ why:'Bright light buys a fast shutter, and eye level puts the viewer in their world.',no:'Shooting down from standing height. You get the top of a head and a lot of floor.',
+ a:`<defs><linearGradient id="m1" x2="0" y2="1"><stop stop-color="#a8ddf5"/><stop offset="1" stop-color="#f6f3cf"/></linearGradient></defs><rect width="400" height="300" fill="url(#m1)"/><path d="M0 150q70-50 140-18t130-20 130 20v60H0z" fill="#9cc98a"/><path d="M0 200q200-24 400 0v100H0z" fill="#5d9c45"/><ellipse cx="180" cy="248" rx="100" ry="9" fill="#3c7030"/><path d="M92 156q-34-6-42-40" stroke="#b86f33" stroke-width="12" fill="none" stroke-linecap="round"/><g stroke-linecap="round" fill="none" stroke-width="14"><path d="M112 184l-34 26-20 4" stroke="#8f5022"/><path d="M122 188l-8 30 -24 14" stroke="#c97c3c"/><path d="M206 184l36 16 18-8" stroke="#8f5022"/><path d="M196 188l26 28 24 2" stroke="#c97c3c"/></g><path d="M88 168q2-34 46-32 44 4 66-10l18 30q2 36-40 42-40 4-66 0-26-6-24-30z" fill="#d98a45"/><path d="M96 186q50 12 112-10-10 22-40 24-60 4-72-14z" fill="#f5dcb4"/><path d="M196 138q10-46 48-46 26 2 30 20l18 6q8 8-2 16l-28 8q-14 24-40 28z" fill="#d98a45"/><path d="M272 116l20 4q8 8-2 14l-26 6z" fill="#f5dcb4"/><circle cx="294" cy="121" r="6" fill="#2b1a12"/><circle cx="252" cy="112" r="5" fill="#2b1a12"/><path d="M226 96q-34-6-40 26 22 10 40-8z" fill="#8f5022"/><path d="M268 140q8 12 2 18-10 0-12-14z" fill="#ef6a6a"/><path d="M204 154q14 12 32 8" stroke="#c9251a" stroke-width="8" fill="none"/><circle cx="354" cy="104" r="15" fill="#ffcf1f"/><path d="M342 95q12 8 23 3" stroke="#fff" stroke-width="3" fill="none"/><g stroke="#3c7030" stroke-width="5" stroke-linecap="round">${rep(12,i=>`<path d="M${14+i*35} 296l${i%2?7:-6}-20"/>`)}</g>`},
+{k:'close',n:'Close-ups',f:[98,62,74,74],cap:'One sharp point, plain background',r:{s:2,i:1,i16:3},pw:'The iPhone 16 has macro: it focuses far closer than the other two.',z:{s:'3x',i:'1x',i16:'1x'},
+ st:[{s:'Step back about half a metre and use 3x. If it won\'t focus, try 2x.',i:'Stay at least 15 cm away. Closer than that, 1x can\'t focus. Crop later.',i16:'Move in close at 1x. When the flower icon appears, macro is on.'},'Tap the exact spot you want sharp.','Shift until there is something plain and far away behind it.','Breathe out, hold still, and take five.'],
+ why:'One sharp point against a soft background reads instantly.',no:'Casting your own shadow over it. Move so the light stays on the subject.',
+ a:`<defs><linearGradient id="c1" x2="1" y2="1"><stop stop-color="#2f7d6b"/><stop offset="1" stop-color="#174b49"/></linearGradient></defs><rect width="400" height="300" fill="url(#c1)"/><g fill="#8ad0a4" opacity=".22"><circle cx="330" cy="70" r="54"/><circle cx="272" cy="170" r="32"/><circle cx="372" cy="218" r="62"/></g><circle cx="300" cy="256" r="34" fill="#ffb01f" opacity=".3"/><path d="M142 300q22-90-4-170" stroke="#7cb342" stroke-width="12" fill="none"/><path d="M152 250q40-56 98-38-30 50-98 38z" fill="#8bc34a"/><path d="M152 250q52-8 98-38-30 50-98 38z" fill="#5f9430"/><g transform="translate(133 100)">${rep(16,i=>`<ellipse rx="19" ry="43" cy="-50" fill="${i%2?'#f57c00':'#ff9a1f'}" transform="rotate(${i*22.5})"/>`)}${rep(13,i=>`<ellipse rx="14" ry="27" cy="-30" fill="${i%2?'#ffc02e':'#ffad1f'}" transform="rotate(${i*27.7+9})"/>`)}<circle r="23" fill="#b3470c"/>${rep(9,i=>`<circle r="4" cx="${(Math.cos(i*.7)*13).toFixed(1)}" cy="${(Math.sin(i*.7)*13).toFixed(1)}" fill="#ffcf5a"/>`)}</g>`},
+{k:'places',n:'Buildings',f:[164,96,72,72],cap:'Dead centre, verticals straight',r:{s:2,i:2,i16:2},pw:'Any of the three. Walk back and use 1x before you go wide.',z:{s:'1x',i:'1x',i16:'1x'},
+ st:['Stand on the exact centre line. Use the grid to match left and right.','Hold the phone upright, not tilted back, so walls stay straight.',{s:'Too tall? Walk back. Use .6 only when you can\'t.',i:'Too tall? Walk back. Use .5 only when you can\'t.',i16:'Too tall? Walk back. Use .5 only when you can\'t.'},'Wait for one person to walk through. They show the scale.'],
+ why:'Symmetry and straight lines feel calm and deliberate.',no:'Tilting up from close by. The building seems to fall backwards.',
+ a:`<defs><linearGradient id="b1" x2="0" y2="1"><stop stop-color="#3f9bd8"/><stop offset="1" stop-color="#cdeafa"/></linearGradient></defs><rect width="400" height="300" fill="url(#b1)"/><g fill="#f6ead9"><path d="M138 92q-8-48 62-74 70 26 62 74z"/><path d="M86 104q-2-20 22-32 24 12 22 32zM270 104q-2-20 22-32 24 12 22 32z"/><path d="M30 60h16v170H30zM354 60h16v170h-16z"/><path d="M26 60q0-16 12-22 12 6 12 22zM350 60q0-16 12-22 12 6 12 22z"/></g><path d="M200 18q70 26 62 74h-40q14-40-22-74z" fill="#dcc6a8"/><path d="M200 2v18M38 28v12M362 28v12" stroke="#c98a2b" stroke-width="4"/><path d="M64 100h272v132H64z" fill="#f0dfc6"/><path d="M144 88h112v144H144z" fill="#faf1e2"/><path d="M256 88h14v144h-14zM336 100h10v132h-10z" fill="#cfb693"/><path d="M164 232v-76q0-30 36-48 36 18 36 48v76z" fill="#4a3b5c"/><path d="M200 108q36 18 36 48v76h-16v-70q0-34-20-54z" fill="#31264a"/><g fill="#7c6a86"><path d="M82 160v-24q0-12 14-18 14 6 14 18v24zM82 218v-24q0-12 14-18 14 6 14 18v24zM290 160v-24q0-12 14-18 14 6 14 18v24zM290 218v-24q0-12 14-18 14 6 14 18v24z"/></g><path d="M0 230h400v70H0z" fill="#cf7b4a"/><path d="M170 230h60l70 70H100z" fill="#7cc4e0"/><path d="M186 230h28l14 70h-56z" fill="#f6ead9" opacity=".75"/><circle cx="200" cy="204" r="6" fill="#c9251a"/><path d="M193 212h14l4 26h-22z" fill="#c9251a"/>`}
+];
+/* skill, title, task, look for, goal Claude checks against, type */
+const DR=[
+['composition','Ten level frames','Turn on the grid and level. Take ten photos of ordinary things, all perfectly straight.','Can you get it straight without checking twice?','Horizon and vertical lines are level, and the subject sits on a grid line or crossing.'],
+['light','Walk around the window','Put one person or object by a window. Shoot with the light in front, to the side and behind.','Which side shows the most shape?','Window light comes from the side, so one side of the subject is clearly brighter and shows its shape.'],
+['composition','One thing, ten ways','Pick a chair or a cup. Make ten clearly different photos without moving it.','Frames six to ten are usually the interesting ones.','An ordinary object shown from a deliberate, unusual viewpoint.'],
+['composition','Two steps closer','Take a photo, step closer, shoot, step closer, shoot. Check the last one.','How often is the first one actually the best?','The subject fills most of the frame, with nothing distracting at the edges.'],
+['background','Clean it up','Photograph someone in a messy place. Fix the background only by moving yourself.','Nothing grows out of their head.','The background behind the subject is simple, with nothing growing out of their head.'],
+['exposure','Three brightnesses','Shoot one bright scene as the phone wants it, then darker, then darker again. Check the darkest.','Compare the sky and any white areas.','Bright areas such as sky or white clothes keep their detail, and nothing important is pure white.'],
+['focus','Lock it','Focus on something near and lock it. Reframe so it sits on a grid crossing.','Zoom in: is the exact point you chose sharp?','A clearly chosen point is sharp, and it sits away from the centre.'],
+['composition','Feet before zoom','Photograph a face from further back with your longest lens, instead of close at 1x.','Watch the nose and ears change.','A face in natural proportion, taken from a distance with a longer lens, with a soft background.'],
+['light','The last hour','Go out in the hour before sunset, using the Light tab. Shoot towards the sun, then away from it.','Look at the length of the shadows.','Warm, low light with long shadows gives the scene shape and texture.'],
+['composition','Low and high','Shoot five things from knee height and five from above your head.','Which looked ordinary until you moved?','A clearly unusual camera height that makes the picture better.'],
+['background','Three layers','Build a photo with something near, something in the middle and something far.','Does your eye travel through it?','A distinct foreground, middle ground and background.'],
+['timing','Wait for it','Find a good background, then wait ten minutes for the right person to walk in.','Feet apart mid-stride looks best.','A person in a strong spot in the frame, caught at a good moment such as mid-stride.'],
+['exposure','One street light','After dark, take five photos using a single light source, with the phone braced.','Are the lamps a colour, or just white?','A night photo that is steady and sharp, with lights that keep their colour.'],
+['focus','Macro hunt','Find five tiny textures, such as fabric, leaves or coins. Use your closest-focusing lens.','Is the texture crisp right where you tapped?','Tiny detail is sharp where it matters, against a soft background.'],
+['light','Blue hour','In the twenty minutes after sunset, photograph a street or building with its lights on.','The sky should be blue, not black.','A deep blue sky with lit windows or street lights, and a steady, sharp photo.'],
+['timing','Pick the best','Take four photos of the same scene, then add all four here and let Claude pick one.','Did you agree with the pick?','',1]
+];
+const SU={s:[
+['Turn on the grid and level','Camera → quick controls → Settings → Composition guide. On older software it is called Grid lines.'],
+['Set double-press to open the camera','Settings → Advanced features → Side button. You\'ll catch moments you now miss.'],
+['Try 50 MP once, in daylight','Switch from 12 MP in Photo. It is useful for big crops. Leave it at 12 MP for low light and movement.'],
+['Keep Pro and Night within reach','In the camera, open More → Add, and drag them to the bottom row.'],
+['Get Camera Assistant','A free Samsung app in the Galaxy Store. Look for the option that puts speed ahead of quality if moving subjects blur.'],
+['Get Expert RAW, when you\'re ready','It is in the More menu. Use it only for photos you plan to edit.']],
+i:[
+['Turn on the grid and level','Settings → Camera → Grid, and Level.'],
+['Turn on faster shooting','Settings → Camera → Prioritize Faster Shooting. Helps with quick bursts of taps.'],
+['Turn on volume-up burst','Settings → Camera → Use Volume Up for Burst.'],
+['Put the controls you use up top','In Camera, tap the six-dot icon, then Edit. Add the timer and exposure.'],
+['Open the camera from the lock screen','Swipe left. Don\'t wait for Face ID.'],
+['Check 1x is sharp','Tap something 2 metres away and zoom into the result. If it\'s soft, see the note below.']],
+i16:[
+['Turn on the grid and level','Settings → Camera → Grid, and Level.'],
+['Lock focus with a light press','Settings → Camera → Camera Control → Lock Focus and Exposure. Then press lightly and hold until AE/AF Lock appears.'],
+['Trim Camera Control to what you use','Settings → Camera → Camera Control → Customize. Keep Exposure, Zoom and Tone near the top.'],
+['Turn on faster shooting and burst','Settings → Camera: Prioritize Faster Shooting, and Use Volume Up for Burst.'],
+['Turn on Macro Control','Settings → Camera → Macro Control. A flower button then lets you turn macro off when it switches on by accident.'],
+['Choose a Photographic Style','Pick one from the camera\'s controls and stick with it. You can still change it later in Photos.'],
+['Try 48 MP for big landscapes','If Settings → Camera → Formats offers a 48 MP option, use it in daylight. Leave it off for low light and action.']]};
+const SIDE={s:`<h2>If moving people blur</h2><p style="margin:12px 0">The S24 blends several frames, so indoor movement can smear. Add light first. Then use Pro at 1/250 or faster, and accept some grain.</p><h3 style="margin-top:22px">Apps worth having</h3><p class="mute" style="margin-top:6px">Samsung Gallery or Google Photos for one-minute edits. Lightroom or Snapseed to adjust one part of a photo.</p>`,
+i:`<h2>If 1x goes blurry again</h2><ol class="st" style="margin:14px 0"><li><span>Wipe the lens, and take off the case and any magnetic accessory.</span></li><li><span>Tap something 2 metres away, then compare 1x with .9x.</span></li><li><span>Only .9x sharp? That uses the other camera. Shoot with it for now, and note when the blur happens.</span></li><li><span>If it keeps coming back, have the main camera checked.</span></li></ol><p>Avoid motorbike mounts. Strong vibration can damage the focus and stabilising parts.</p><h3 style="margin-top:22px">Apps worth having</h3><p class="mute" style="margin-top:6px">Apple Photos or Google Photos for quick edits. Halide for manual focus. Some features are paid.</p>`,
+i16:`<h2>Camera Control in one minute</h2><ol class="st" style="margin:14px 0"><li><span>Click to open Camera, and click again to take a photo.</span></li><li><span>Light double-press to choose a setting, then slide your thumb to change it.</span></li><li><span>With the lock turned on, a light press and hold locks focus and exposure.</span></li><li><span>If the presses feel too firm or too light, adjust them in Accessibility settings.</span></li></ol><h3 style="margin-top:22px">Apps worth having</h3><p class="mute" style="margin-top:6px">Apple Photos for edits, including changing a portrait's focus afterwards. Halide or Lightroom if you want manual control.</p>`};
+const CITY=[['Delhi',28.61,77.21],['Mumbai',19.08,72.88],['Bengaluru',12.97,77.59],['Chennai',13.08,80.27],['Kolkata',22.57,88.36],['Hyderabad',17.39,78.49],['Pune',18.52,73.86],['Ahmedabad',23.02,72.57],['Jaipur',26.91,75.79],['Lucknow',26.85,80.95],['Chandigarh',30.73,76.78],['Kochi',9.93,76.27],['Goa',15.49,73.83],['Guwahati',26.14,91.74],['Bhopal',23.26,77.41],['Indore',22.72,75.86],['Varanasi',25.32,82.97],['Agra',27.18,78.01],['Udaipur',24.59,73.71],['Amritsar',31.63,74.87],['Shimla',31.1,77.17],['Rishikesh',30.09,78.27],['Leh',34.15,77.58],['Srinagar',34.08,74.8],['Darjeeling',27.04,88.26],['Mysuru',12.3,76.64],['Thiruvananthapuram',8.52,76.94],['Bhubaneswar',20.3,85.82],['Patna',25.59,85.14],['Nagpur',21.15,79.09],['Surat',21.17,72.83],['Visakhapatnam',17.69,83.22],['Coimbatore',11.02,76.96],['Puducherry',11.94,79.81],['Kathmandu',27.72,85.32],['Colombo',6.93,79.86],['Dubai',25.2,55.27],['Singapore',1.35,103.82],['Bangkok',13.76,100.5],['London',51.51,-0.13],['Paris',48.86,2.35],['New York',40.71,-74.01],['San Francisco',37.77,-122.42],['Toronto',43.65,-79.38],['Sydney',-33.87,151.21],['Tokyo',35.68,139.69]];
+const TZC={'Asia/Kolkata':'Delhi','Asia/Calcutta':'Delhi','Asia/Dubai':'Dubai','Asia/Singapore':'Singapore','Europe/London':'London','Europe/Paris':'Paris','America/New_York':'New York','America/Los_Angeles':'San Francisco','America/Toronto':'Toronto','Australia/Sydney':'Sydney','Asia/Tokyo':'Tokyo','Asia/Bangkok':'Bangkok','Asia/Kathmandu':'Kathmandu','Asia/Colombo':'Colombo'};
+
+/* state */
+let phone=ls.get('phone',/iPhone/.test(navigator.userAgent)?'i16':'s'),scene=ls.get('scene','people');
+if(!PH[phone])phone='s';if(!SC.some(s=>s.k==scene))scene='people';
+let server={},pend=ls.get('pend',{}),col=null,busy=false;
+let cur=null,rev=null,ov={grid:true,clip:false,det:false,lvl:false,crop:false},ctl=null,ctl2=null,drill=null,many=[],sample=null,dl=null;
+const E0={Brightness:0,Contrast:0,Highlights:0,Shadows:0,Warmth:0,Vibrance:0,Straighten:0};let E={...E0},editing=false;
+const items=()=>{const o={...server};for(const k in pend)pend[k]?o[k]=pend[k]:delete o[k];return o};
+function put(id,v){pend[id]=v;ls.set('pend',pend);lists();flush()}
+async function flush(){if(!col||busy)return;busy=true;
+ try{for(let id;(id=Object.keys(pend)[0]);){const v=pend[id],d=col.db.doc(col.path+'/'+id);v?await d.set(v):await d.delete();
+  if(pend[id]===v){if(v)server[id]=v;else delete server[id];delete pend[id];ls.set('pend',pend)}}}catch(e){console.warn('Not synced yet',e)}
+ busy=false}
+const T=x=>typeof x=='string'?x:x[phone];
+const fmtT=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+
+/* shoot */
+const art=(s,x='')=>`<svg viewBox="0 0 400 300" role="img" aria-label="${s.n}: ${s.cap}">${s.a}${x}</svg>`;
+const GR='<path d="M133.3 0v300M266.7 0v300M0 100h400M0 200h400" stroke="#fff" stroke-width="1.5" opacity=".75"/>';
+function shoot(){const s=SC.find(x=>x.k==scene),[x,y,w,h]=s.f,q=16,z=s.z[phone];
+ $('chips').innerHTML=SC.map(c=>`<button id="c-${c.k}" data-k="${c.k}" aria-pressed="${c.k==scene}">${c.n}</button>`).join('');
+ const br=`<path d="M${x} ${y+q}v${-q}h${q}M${x+w-q} ${y}h${q}v${q}M${x+w} ${y+h-q}v${q}h${-q}M${x+q} ${y+h}h${-q}v${-q}" fill="none" stroke="#ffcf1f" stroke-width="4"/>`;
+ $('vf').innerHTML=art(s,GR+br)+`<div class="zoom" aria-label="Use ${z}">${ZL[phone].map(v=>`<span class="${v==z?'on':''}">${v}</span>`).join('')}</div><p class="cap">${s.cap}</p>`;
+ const g=goldenLine();
+ $('how').innerHTML=`${g?`<a class="sun" href="#light">${g}</a>`:''}<h2>${s.n} on the ${PH[phone]}</h2><div class="pick" role="group" aria-label="Switch phone">${PK.map(p=>`<button data-p="${p}" aria-pressed="${p==phone}"><b>${PH[p]}</b><span class="r${s.r[p]}">${RT[s.r[p]]}</span></button>`).join('')}</div><p class="grab">${s.pw}</p><ol class="st">${s.st.map(t=>`<li><span>${T(t)}</span></li>`).join('')}</ol><p class="avoid"><b>Why it works:</b> ${s.why}</p><p style="margin-top:10px"><b>Avoid:</b> ${s.no}</p>`}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;scene=b.dataset.k;ls.set('scene',scene);$('scene').value=scene;const l=$('chips').scrollLeft;shoot();$('chips').scrollLeft=l;$('c-'+scene).focus({preventScroll:true})};
+
+/* sun */
+const RAD=Math.PI/180;
+function alt(ms,lat,lon){const d=ms/864e5-10957.5,g=(357.529+.98560028*d)*RAD,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*RAD,e=(23.439-3.6e-7*d)*RAD,dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gm=((18.697374558+24.06570982441908*d)%24+24)%24,H=(gm*15+lon)*RAD-ra;
+ return Math.asin(Math.sin(lat*RAD)*Math.sin(dec)+Math.cos(lat*RAD)*Math.cos(dec)*Math.cos(H))/RAD}
+const cls=a=>a>6?'day':a>-4?'gold':a>-6?'blue':'night';
+function sunDay(date,lat,lon){const t0=new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime(),segs=[],ev={};let pa=null,pc=null;
+ for(let m=0;m<=1440;m+=2){const t=t0+m*6e4,a=alt(t,lat,lon),c=cls(a);
+  if(pa!==null){if(pa<-.833&&a>=-.833)ev.rise=t;if(pa>=-.833&&a<-.833)ev.set=t;if(pa<6&&a>=6&&!ev.g1)ev.g1=t;if(pa>=6&&a<6)ev.g2=t;if(pa<-4&&a>=-4&&!ev.b1e)ev.b1e=t;if(pa>=-4&&a<-4)ev.b2s=t;if(pa<-6&&a>=-6&&!ev.b1s)ev.b1s=t;if(pa>=-6&&a<-6)ev.b2e=t}
+  if(m<1440){if(c!==pc)segs.push([m,m+2,c]);else segs[segs.length-1][1]=m+2}pa=a;pc=c}return{t0,segs,ev}}
+const place=()=>{const c=ls.get('city',null);if(c?.custom)return Number.isFinite(c.lat)&&Number.isFinite(c.lon)?{n:'your location',lat:c.lat,lon:c.lon}:null;const n=c?.n||TZC[Intl.DateTimeFormat().resolvedOptions().timeZone];const f=CITY.find(x=>x[0]==n);return f?{n:f[0],lat:f[1],lon:f[2]}:null};
+function goldenLine(){const p=place();if(!p)return'';const now=Date.now();for(let k=0;k<2;k++){const d=new Date();d.setDate(d.getDate()+k);const{ev}=sunDay(d,p.lat,p.lon),s=ev.b2s?ev.g2:0;if(ev.g2&&ev.b2s&&ev.b2s>now)return`${k?'Tomorrow\'s':'Today\'s'} evening golden hour in ${p.n}: ${fmtT(new Date(Math.max(ev.g2,now)))} to ${fmtT(new Date(ev.b2s))}`}return''}
+const COL={night:'#1e1b3a',blue:'#3b5bdb',gold:'#ffa21a',day:'#9fd8ff'};
+function light(){const p=place();const c=ls.get('city',null);
+ $('city').value=c?.custom?'custom':(p?.n||'');$('coords').hidden=!c?.custom;if(c?.custom){$('lat').value=c.lat??'';$('lon').value=c.lon??''}
+ if(!p){$('tl').innerHTML='';$('times').innerHTML='<p>Choose where you are to see today\'s golden and blue hours.</p>';$('lh').textContent='Good light, by the clock';return}
+ const d=dayDate(),{t0,segs,ev}=sunDay(d,p.lat,p.lon),today=sameDay(d,new Date()),now=Date.now();
+ $('lh').textContent=`Good light ${today?'today':'on '+d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})} in ${p.n}`;
+ $('tl').innerHTML=segs.map(([a,b,c])=>`<i style="width:${(b-a)/14.4}%;background:${COL[c]}"></i>`).join('')+(today?`<span class="now" style="left:${(now-t0)/864e3}%"></span>`:'');
+ $('tl').setAttribute('aria-label','Day timeline of night, blue hour, golden hour and daylight');
+ const r=(a,b)=>a&&b?`${fmtT(new Date(a))} – ${fmtT(new Date(b))}`:'—';
+ const T=[['Morning blue hour',r(ev.b1s,ev.b1e),'Calm, cool light. Streets are empty.'],['Morning golden hour',r(ev.b1e,ev.g1),'Soft warm light and long shadows.'],['Sunrise and sunset',`${ev.rise?fmtT(new Date(ev.rise)):'—'} / ${ev.set?fmtT(new Date(ev.set)):'—'}`,'Watch the sky opposite the sun as well.'],['Evening golden hour',r(ev.g2,ev.b2s),'The warmest light of the day for faces.'],['Evening blue hour',r(ev.b2s,ev.b2e),'Deep blue sky with the lights on.']];
+ $('times').innerHTML=T.map(t=>`<div><span>${t[0]}</span><b>${t[1]}</b><span class="mute">${t[2]}</span></div>`).join('')}
+const sameDay=(a,b)=>a.toDateString()==b.toDateString();
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function dayDate(){const v=$('day').value;if(!v)return new Date();const[y,m,dd]=v.split('-').map(Number);return new Date(y,m-1,dd,12)}
+$('city').innerHTML='<option value="">Choose a city</option>'+CITY.map(c=>`<option>${c[0]}</option>`).join('')+'<option value="custom">Enter coordinates</option>';
+$('day').value=iso(new Date());
+$('city').onchange=()=>{const v=$('city').value;ls.set('city',v=='custom'?{custom:1,lat:NaN,lon:NaN}:v?{n:v}:null);light();shoot()};
+const setC=()=>{ls.set('city',{custom:1,lat:parseFloat($('lat').value),lon:parseFloat($('lon').value)});light();shoot()};$('lat').oninput=$('lon').oninput=setC;
+$('day').onchange=light;const shift=k=>{const d=dayDate();d.setDate(d.getDate()+k);$('day').value=iso(d);light()};$('dprev').onclick=()=>shift(-1);$('dnext').onclick=()=>shift(1);
+
+/* photo reading */
+async function readExif(file){try{const b=new Uint8Array(await file.slice(0,524288).arrayBuffer());let s=-1;
+ for(let i=0;i<b.length-8;i++)if(b[i]==69&&b[i+1]==120&&b[i+2]==105&&b[i+3]==102&&b[i+4]==0&&b[i+5]==0&&((b[i+6]==77&&b[i+7]==77)||(b[i+6]==73&&b[i+7]==73))){s=i+6;break}
+ if(s<0)return null;const v=new DataView(b.buffer,b.byteOffset+s),le=b[s]==73,u16=o=>v.getUint16(o,le),u32=o=>v.getUint32(o,le),SZ={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+ const ifd=o=>{const r={},n=u16(o);for(let k=0;k<n&&k<200;k++){const e=o+2+k*12;try{const t=u16(e),ty=u16(e+2),c=u32(e+4),p=(SZ[ty]||1)*c>4?u32(e+8):e+8;
+  if(ty==2){let x='';for(let j=0;j<c&&j<80;j++){const ch=v.getUint8(p+j);if(!ch)break;x+=String.fromCharCode(ch)}r[t]=x.trim()}else if(ty==3)r[t]=u16(p);else if(ty==4)r[t]=u32(p);else if(ty==5)r[t]=u32(p)/u32(p+4);else if(ty==10)r[t]=v.getInt32(p,le)/v.getInt32(p+4,le)}catch{}}return r};
+ const z=ifd(u32(4)),x=z[34665]?ifd(z[34665]):{};
+ return{make:z[271],model:z[272],exp:x[33434],f:x[33437],iso:x[34855],fl:x[37386],f35:x[41989],lens:x[42036],flash:x[37385]}}catch{return null}}
+const fromModel=m=>!m?null:/SM-S921/i.test(m)?'s':/^iPhone 12$/.test(m)?'i':/^iPhone 16( Plus)?$/.test(m)?'i16':null;
+function lensOf(p,f){if(!f||!LENS[p])return null;let b=LENS[p][0];for(const l of LENS[p])if(f>=l[0]*.9)b=l;const z=f/MAIN[p];return{l:b,z,dig:f>b[0]*1.15}}
+const zs=z=>z<.8?(z<.55?'.5x':'.6x'):(Math.round(z*10)/10+'x').replace('.0x','x');
+
+function measure(c){const W=c.width,H=c.height,id=c.getContext('2d').getImageData(0,0,W,H),d=id.data,n=W*H,g=new Float32Array(n),h=new Array(64).fill(0);let hi=0,lo=0,sum=0;
+ for(let i=0;i<n;i++){const l=.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2];g[i]=l;sum+=l;h[Math.min(63,l>>2)]++;if(l>=250)hi++;if(l<=5)lo++}
+ const C=12,R=9,v=[];for(let r=0;r<R;r++)for(let q=0;q<C;q++){let s=0,s2=0,m=0;const x0=Math.max(1,q*W/C|0),x1=Math.min(W-1,(q+1)*W/C|0),y0=Math.max(1,r*H/R|0),y1=Math.min(H-1,(r+1)*H/R|0);
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*W+x,t=4*g[i]-g[i-1]-g[i+1]-g[i-W]-g[i+W];s+=t;s2+=t*t;m++}v.push(m?s2/m-(s/m)**2:0)}
+ let best=-1,bx=0,by=0;for(let r=0;r<=R-3;r++)for(let q=0;q<=C-3;q++){let s=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)s+=Math.sqrt(v[(r+a)*C+q+b]);if(s>best){best=s;bx=q;by=r}}
+ return{W,H,id,h,hi:hi/n*100,lo:lo/n*100,mean:sum/n,det:Math.max(...v),box:[bx*W/C,by*H/R,3*W/C,3*H/R],tilt:tilt(g,W,H)}}
+function tilt(g,W,H){const B=16,pts=[];let tot=0;
+ for(let by=1;by+B<H-1;by+=B)for(let bx=1;bx+B<W-1;bx+=B){let xx=0,yy=0,xy=0;
+  for(let y=by;y<by+B;y++)for(let x=bx;x<bx+B;x++){const i=y*W+x,gx=g[i-W+1]+2*g[i+1]+g[i+W+1]-g[i-W-1]-2*g[i-1]-g[i+W-1],gy=g[i+W-1]+2*g[i+W]+g[i+W+1]-g[i-W-1]-2*g[i-W]-g[i-W+1];xx+=gx*gx;yy+=gy*gy;xy+=gx*gy}
+  const tr=xx+yy;if(tr<B*B*1900)continue;const coh=Math.sqrt((xx-yy)**2+4*xy*xy)/tr;if(coh<.8)continue;
+  let a=.5*Math.atan2(2*xy,xx-yy)/RAD;a=((a+45)%90+90)%90-45;if(Math.abs(a)>8)continue;const w=Math.sqrt(tr)*coh;pts.push([a,w]);tot+=w}
+ if(pts.length<8)return null;const bins=new Float64Array(65);for(const[a,w]of pts)bins[Math.round((a+8)*4)]+=w;
+ let pk=0,pv=-1;for(let k=1;k<64;k++){const s=bins[k-1]+bins[k]+bins[k+1];if(s>pv){pv=s;pk=k}}
+ const c=pk/4-8;let sw=0,sa=0;for(const[a,w]of pts)if(Math.abs(a-c)<=.75){sw+=w;sa+=a*w}const a=sa/sw;
+ return{a:Math.round(a*10)/10,conf:sw/tot,n:pts.length}}
+
+function glance(){const s=cur.st,x=cur.ex,out=[];let set='';
+ if(x){const p=fromModel(x.model),L=p&&lensOf(p,x.f35),bits=[x.exp&&(x.exp>=.5?x.exp.toFixed(1)+' s':'1/'+Math.round(1/x.exp)+' s'),x.iso&&'ISO '+x.iso,x.f&&'f/'+(Math.round(x.f*10)/10),x.f35&&x.f35+' mm'].filter(Boolean);
+  set=(x.model?esc(x.model)+(bits.length?' · ':''):'')+bits.join(' · ');
+  if(L)out.push(L.dig?['w','Digital zoom',`You were at about ${zs(L.z)}, which crops the ${L.l[1]} camera and loses detail. Walk closer, or use ${ZL[p].filter(z=>z!='.5'&&z!='.6').slice(-1)[0]} and crop later.`]:['','Lens',`${L.l[1]} on the ${PH[p]}: ${L.l[2].toLowerCase()}.`]);
+  const mv=['moving','people'].includes($('scene').value);
+  if(x.exp>=.25)out.push(['w','Long exposure',`The camera held the shutter open for ${x.exp.toFixed(1)} s, so anything that moved will smear. Brace the phone and ask people to keep still.`]);
+  else if(x.exp>1/60&&mv)out.push(['w','Slow shutter',`1/${Math.round(1/x.exp)} s is slow for people moving. Find more light${p=='s'?', or set 1/250 in Pro':''}.`]);
+  if(x.iso>=1600)out.push(['w','Very little light',`ISO ${x.iso} means the camera was straining, so expect grain and smeared detail. Move closer to a light.`]);
+  if(x.flash&1)out.push(['w','Flash fired','It flattens faces and kills the mood. Turn it off and find a lamp or window.'])}
+ const pc=n=>n<1?'under 1%':'about '+Math.round(n)+'%',up=t=>t[0].toUpperCase()+t.slice(1);
+ out.push(s.hi>3?['w','Blown highlights',`${up(pc(s.hi))} of the photo is pure white, and editing can't bring it back. Fine for a lamp or the sun. Otherwise, darken before you shoot. Tap "Too bright or dark" to see where.`]:['','Highlights are safe',`${up(pc(s.hi))} is pure white.`]);
+ if(s.lo>15)out.push(['w','Heavy blacks',`${up(pc(s.lo))} is solid black. Good for a silhouette, but not if you wanted detail there.`]);else if(s.mean<65)out.push(['w','Dark overall','If that wasn\'t the mood, brighten it a little.']);else if(s.mean>190)out.push(['w','Very bright overall','Try it slightly darker and see whether colour returns.']);
+ out.push(s.det<90?['w','Looks soft','No part is crisply detailed. It could be missed focus, movement or a dirty lens.']:['','Something is sharp','Tap "Sharpest area". If the box isn\'t on your subject, tap the subject to focus next time.']);
+ const t=s.tilt;if(t&&Math.abs(t.a)>=.6&&t.conf>=.3)out.push(['w','Tilted',`Straight lines lean about ${Math.abs(t.a)}°, with the ${t.a>0?'right':'left'} side lower. Tap "Level" to see it, or straighten it in Edit.`]);
+ const m=Math.max(...s.h.slice(1,63),1),pts=s.h.map((v,i)=>`L${i/63*100} ${100-Math.min(1,Math.sqrt(v/m))*96}`).join('');
+ $('glance').innerHTML=`<h3>At a glance</h3>${set?`<p class="set">${set}</p>`:'<p class="note mute" style="margin-bottom:10px">No camera settings stored in this file.</p>'}<svg class="hist" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Spread of dark to bright tones"><path d="M0 100${pts}L100 100z" fill="var(--on)"/></svg><div class="ends"><span>Dark</span><span>Bright</span></div><ul class="glance">${out.map(o=>`<li class="${o[0]}"><div><b>${o[1]}</b><p>${o[2]}</p></div></li>`).join('')}</ul>`;
+ cur.notes=out.map(o=>o[1]+': '+o[2]).join(' ')}
+
+/* check: loading */
+$('scene').innerHTML=SC.map(s=>`<option value="${s.k}">${s.n}</option>`).join('')+'<option value="other">Something else</option>';$('scene').value=scene;
+$('dropart').innerHTML=art(SC[2],GR).replace(/\b(l[12])\b/g,'d$1');
+$('take').onclick=()=>$('cam').click();$('pick').onclick=$('again').onclick=$('again2').onclick=()=>$('file').click();
+for(const k of['cam','file'])$(k).onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)load(f)};
+const V=$('v-check');
+V.ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};V.ondragleave=()=>$('drop').classList.remove('over');
+V.ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');const f=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(f.length)load(f)};
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(f.length&&!V.hidden){e.preventDefault();load(f)}});
+async function decode(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),0)}}
+function fit(im,max){const w0=im.naturalWidth||im.width,h0=im.naturalHeight||im.height,k=Math.min(1,max/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,c.width,c.height);return c}
+const jpg=(c,q=.88)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+const show=w=>{$('drop').hidden=w!='drop';$('work').hidden=w!='one';$('many').hidden=w!='many';$('out').hidden=w!='one'||!rev};
+function fail(){show('drop');$('dmsg').textContent='That file wouldn\'t open here. If it\'s a HEIC photo, add it from the iPhone itself, or save it as a JPEG first.'}
+async function load(fs){ctl?.abort();ctl2?.abort();if(fs.length>1)return loadMany(fs.slice(0,4));const f=fs[0];let im;try{im=await decode(f)}catch{return fail()}
+ const src=fit(im,1400),ex=await readExif(f),p=fromModel(ex?.model);
+ cur={f,im,src,ex,st:measure(src),blob:await jpg(src)};rev=null;E={...E0};editing=false;
+ ov={grid:true,clip:false,det:false,lvl:false,crop:false};
+ const sw=p&&p!=phone;if(sw)setPhone(p);
+ const c=$('cv');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);
+ $('ck').width=src.width;$('ck').height=src.height;$('ck').dataset.done='';$('ov').setAttribute('viewBox',`0 0 ${src.width} ${src.height}`);
+ $('edit').hidden=true;$('emsg').textContent='';glance();overlay();result();show('one');
+ say((sw?`Taken on the ${PH[p]}, so the advice now matches it. `:'')+'A small copy goes to Claude and uses your Claude plan. Location data is removed first.')}
+
+/* check: overlays */
+function overlay(){const s=cur.st,W=s.W,H=s.H,t=s.tilt,okT=t&&t.conf>=.3&&Math.abs(t.a)>=.6;
+ for(const b of document.querySelectorAll('[data-o]'))b.setAttribute('aria-pressed',!!ov[b.dataset.o]);
+ document.querySelector('[data-o=lvl]').hidden=!okT;document.querySelector('[data-o=crop]').hidden=!rev?.crop;
+ const ln='fill="none" vector-effect="non-scaling-stroke"';let o='';
+ if(ov.grid)o+=`<path d="M${W/3} 0V${H}M${2*W/3} 0V${H}M0 ${H/3}H${W}M0 ${2*H/3}H${W}" stroke="#fff" stroke-width="1.5" opacity=".8" ${ln}/>`;
+ if(ov.det&&!editing){const[x,y,w,h]=s.box;o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="#ffcf1f" stroke-width="4" ${ln}/>`}
+ if(ov.lvl&&okT&&!editing){const dy=Math.tan(t.a*RAD)*W/2;o+=`<path d="M0 ${H/2}H${W}" stroke="#fff" stroke-width="2" stroke-dasharray="8 6" ${ln}/><path d="M0 ${H/2-dy}L${W} ${H/2+dy}" stroke="#ffcf1f" stroke-width="3" ${ln}/>`}
+ const cr=rev?.crop&&(editing?$('usecrop').checked:ov.crop)?rev.crop:null;
+ if(cr){const x=cr.x*W/100,y=cr.y*H/100,w=cr.w*W/100,h=cr.h*H/100;o+=`<path fill-rule="evenodd" fill="#000" opacity=".62" d="M0 0H${W}V${H}H0zM${x} ${y}v${h}h${w}v${-h}z"/><rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="#fff" stroke-width="3" ${ln}/>`}
+ $('ov').innerHTML=o;
+ const ck=$('ck');ck.hidden=!(ov.clip&&!editing);if(!ck.hidden&&!ck.dataset.done){const d=s.id.data,od=new ImageData(W,H),q=od.data;
+  for(let i=0;i<d.length;i+=4){const l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];if(l>=250){q[i]=255;q[i+1]=30;q[i+2]=60;q[i+3]=230}else if(l<=5){q[i]=40;q[i+1]=120;q[i+2]=255;q[i+3]=230}}
+  ck.getContext('2d').putImageData(od,0,0);ck.dataset.done=1}}
+$('olay').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||!cur)return;ov[b.dataset.o]=!ov[b.dataset.o];overlay()};
+
+/* check: edit */
+const SL=['Brightness','Contrast','Highlights','Shadows','Warmth','Vibrance','Straighten'];
+$('sliders').innerHTML=SL.map(k=>`<label>${k}<input type="range" id="e-${k}" min="${k=='Straighten'?-10:-100}" max="${k=='Straighten'?10:100}" step="${k=='Straighten'?.1:1}" value="0"><output id="o-${k}">0</output></label>`).join('');
+function syncSliders(){for(const k of SL){$('e-'+k).value=E[k];$('o-'+k).textContent=(E[k]>0?'+':'')+E[k]+(k=='Straighten'?'°':'')}}
+$('sliders').oninput=e=>{const k=e.target.id.slice(2);if(!SL.includes(k))return;E[k]=+e.target.value;syncSliders();queue()};
+let raf=0;const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})};
+function drawRot(ctx,img,W,H,deg){const a=deg*RAD,k=Math.abs(Math.cos(a))+Math.abs(Math.sin(a))*Math.max(W/H,H/W);ctx.save();ctx.translate(W/2,H/2);ctx.rotate(a);ctx.scale(k,k);ctx.drawImage(img,-W/2,-H/2,W,H);ctx.restore()}
+function adjust(d,e){const b=e.Brightness/100,c=e.Contrast/100,hl=e.Highlights/100,sh=e.Shadows/100,w=e.Warmth/100,vb=e.Vibrance/100;if(!b&&!c&&!hl&&!sh&&!w&&!vb)return;
+ const gm=Math.pow(2,-b*.85),rw=1+w*.12,gw=1+w*.02,bw=1-w*.12;
+ for(let i=0;i<d.length;i+=4){let r=d[i]/255*rw,g=d[i+1]/255*gw,bl=d[i+2]/255*bw;const L=.2126*r+.7152*g+.0722*bl;let M=gm==1?L:Math.pow(Math.min(1,L),gm);
+  if(hl){let t=Math.max(0,(M-.4)/.6);t=t*t*(3-2*t);M+=hl*.45*t*(hl<0?M:1-M)}
+  if(sh){let t=Math.max(0,1-M/.5);t=t*t*(3-2*t);M+=sh*.45*t*(sh>0?1-M:M)}
+  if(c)M=.5+(M-.5)*(1+c*.7);if(M<0)M=0;
+  if(L>1e-4){const k=M/L;r*=k;g*=k;bl*=k}else r=g=bl=M;
+  if(vb){const mx=Math.max(r,g,bl),mn=Math.min(r,g,bl),s=mx>0?(mx-mn)/mx:0,m=(r+g+bl)/3,f=1+vb*(vb>0?1-s:1);r=m+(r-m)*f;g=m+(g-m)*f;bl=m+(bl-m)*f}
+  d[i]=r*255;d[i+1]=g*255;d[i+2]=bl*255}}
+let orig=false;
+function paint(){if(!cur)return;const c=$('cv'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ if(!editing||orig){x.drawImage(cur.src,0,0);return}drawRot(x,cur.src,W,H,E.Straighten);const id=x.getImageData(0,0,W,H);adjust(id.data,E);x.putImageData(id,0,0)}
+function openEdit(){editing=true;$('edit').hidden=false;$('cropl').hidden=!rev?.crop;syncSliders();overlay();paint();$('save').hidden=!dl}
+$('edopen').onclick=()=>{if(!editing){const t=cur.st.tilt;if(E.Straighten==0&&t&&t.conf>=.3&&Math.abs(t.a)>=.6)E.Straighten=-t.a;openEdit()}$('edit').scrollIntoView({block:'nearest'})};
+$('usecrop').onchange=overlay;
+$('ereset').onclick=()=>{E={...E0};syncSliders();paint()};
+const h=$('hold');h.onpointerdown=e=>{e.preventDefault();orig=true;paint()};for(const k of['pointerup','pointerleave','pointercancel'])h.addEventListener(k,()=>{if(orig){orig=false;paint()}});
+h.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){orig=true;paint()}};h.onkeyup=()=>{orig=false;paint()};
+$('save').onclick=async()=>{if(!dl||!cur)return;$('emsg').textContent='Preparing a full-size copy…';
+ try{const im=cur.im,k=Math.min(1,4096/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.round(im.naturalWidth*k),H=Math.round(im.naturalHeight*k),full=document.createElement('canvas');full.width=W;full.height=H;drawRot(full.getContext('2d'),im,W,H,E.Straighten);
+  let[cx,cy,cw,ch]=[0,0,W,H];const q=rev?.crop;if(q&&$('usecrop').checked){cx=Math.round(q.x/100*W);cy=Math.round(q.y/100*H);cw=Math.round(q.w/100*W);ch=Math.round(q.h/100*H)}
+  const o=document.createElement('canvas');o.width=cw;o.height=ch;const x=o.getContext('2d');x.drawImage(full,cx,cy,cw,ch,0,0,cw,ch);const id=x.getImageData(0,0,cw,ch);adjust(id.data,E);x.putImageData(id,0,0);
+  const b=await jpg(o,.92),d=new Date();await dl.save({filename:`photo-coach-${iso(d)}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.jpg`,data:b});$('emsg').textContent='Saved. The copy has no location data.'}
+ catch(e){$('emsg').textContent=e?.code=='declined'?'Not saved.':e?.code=='host_unavailable'?'This app can\'t save files. Open the page in a browser to save it.':'Saving didn\'t work here. Try again in a moment.'}};
+
+/* check: critique */
+const say=t=>$('msg').textContent=t;
+const sceneName=()=>SC.find(x=>x.k==$('scene').value)?.n||'not stated';
+function question(){const t=$('intent').value.trim(),d=drill!=null?DR[drill]:null;
+ return`You are a warm, direct photography teacher helping a beginner improve. Critique the attached photo.
+Phone: ${KIT[phone]}
+Type of photo: ${sceneName()}. ${t?'What they wanted: "'+t.slice(0,300)+'".':'They did not say what they wanted.'}
+${d&&d[4]?`This is a practice drill called "${d[1]}". The task: ${d[2]} Success looks like: ${d[4]}`:''}
+What the page measured: ${cur.notes}${cur.st.tilt?` Estimated tilt of straight lines: ${cur.st.tilt.a} degrees (positive means the right side is lower), confidence ${Math.round(cur.st.tilt.conf*100)}%.`:''}
+Comment only on what you can see. Don't identify anyone or comment on anyone's looks. Choose the ONE change that would help most. Give reshoot steps that use this phone's actual lenses and controls. Plain words, no jargon. If the photo is already strong, say so and make the fix a stretch goal.`}
+const SHAPE=d=>`
+Reply with only this JSON object:
+{"works":"one specific thing that works, max 25 words","fix":"the one change, as an instruction, max 8 words","why":"why it would help this photo, max 35 words","reshoot":["2 or 3 short steps for this phone"],"edit":{"Brightness":0,"Contrast":0,"Highlights":0,"Shadows":0,"Warmth":0,"Vibrance":0},"straighten":0,"crop":{"x":0,"y":0,"w":100,"h":100},"skill":"light|composition|background|exposure|focus|timing","scores":{"light":3,"composition":3,"background":3,"exposure":3,"focus":3,"timing":3}${d?',"goal":{"met":true,"note":"max 20 words"}':''}}
+edit: values from -100 to 100 for an edit that improves this photo, usually between -40 and 40, 0 for no change. straighten: degrees to rotate, -10 to 10, positive is clockwise, 0 if level. crop: percentages of the full photo, or null if cropping would not help. skill: the one the fix belongs to. scores: 1 to 5 against what a careful amateur can do with this phone, where 3 is decent and 5 is excellent.${d?' goal: whether the photo meets the drill\'s success description.':''}`;
+const str=(v,n)=>typeof v=='string'?v.slice(0,n):'',num=v=>Number.isFinite(+v)?+v:0,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function clean(r){if(!r||typeof r!='object'||!str(r.fix,1))return null;const c=r.crop;let crop=null;
+ if(c&&typeof c=='object'){const x=cl(num(c.x),0,100),y=cl(num(c.y),0,100),w=Math.min(100-x,num(c.w)),h=Math.min(100-y,num(c.h));if(w>=25&&h>=25&&w*h<9400)crop={x,y,w,h}}
+ const ed={};for(const k of SL.slice(0,6))ed[k]=Math.round(cl(num(r.edit?.[k]),-100,100));
+ const sc={};for(const k of SKK){const v=Math.round(num(r.scores?.[k]));if(v>=1&&v<=5)sc[k]=v}
+ return{works:str(r.works,300),fix:str(r.fix,120),why:str(r.why,400),reshoot:(Array.isArray(r.reshoot)?r.reshoot:[]).map(t=>str(t,240)).filter(Boolean).slice(0,4),edit:ed,straighten:Math.round(cl(num(r.straighten),-10,10)*10)/10,crop,skill:SK[r.skill]?r.skill:'composition',scores:sc,goal:r.goal&&typeof r.goal=='object'?{met:r.goal.met===true,note:str(r.goal.note,200)}:null}}
+const dIdx=k=>{const it=items(),a=DR.map((d,i)=>i).filter(i=>DR[i][0]==k);return a.find(i=>!it['d-'+i])??a[0]};
+function result(){const r=rev;$('out').hidden=!r||$('work').hidden;if(!r)return;const d=dIdx(r.skill),ed=Object.entries(r.edit).filter(([,v])=>v);
+ $('res').innerHTML=`<div class="two"><div class="res">${r.goal&&drill!=null?`<div class="goal"><h3>${r.goal.met?'Drill passed':'Not quite yet'}: ${DR[drill][1]}</h3><p>${esc(r.goal.note)}</p></div>`:''}<div><h3>The one change</h3><p class="fix">${esc(r.fix)}</p><p>${esc(r.why)}</p></div>${r.works?`<div><h3>What already works</h3><p>${esc(r.works)}</p></div>`:''}${r.reshoot.length?`<div><h3>If you can shoot it again</h3><ol class="st">${r.reshoot.map(t=>`<li><span>${esc(t)}</span></li>`).join('')}</ol></div>`:''}</div>
+ <div class="res">${Object.keys(r.scores).length?`<div><h3>Scores</h3><ul class="sc">${SKK.filter(k=>r.scores[k]).map(k=>`<li><span>${SK[k]} ${r.scores[k]}/5</span><div class="dots">${rep(5,i=>`<i class="${i<r.scores[k]?'on':''}"></i>`)}</div></li>`).join('')}</ul></div>`:''}
+ <div><h3>If you can't, edit it</h3><p>${ed.length||r.straighten||r.crop?esc([...ed.map(([k,v])=>`${k} ${v>0?'+':''}${v}`),r.straighten?`Straighten ${r.straighten}°`:'',r.crop?'Crop':''].filter(Boolean).join(', '))+'.':'No edit needed.'}</p><button class="go" id="tryedit" style="margin-top:12px">Try this edit</button></div>
+ <div><h3>Practise this</h3><p><b>${DR[d][1]}.</b> ${DR[d][2]}</p><a class="btn ghost" href="#practice" style="margin-top:12px">Open practice</a></div></div></div>`;
+ $('tryedit').onclick=()=>{Object.assign(E,r.edit,{Straighten:r.straighten});$('usecrop').checked=!!r.crop;openEdit();$('work').scrollIntoView({block:'start'})}}
+const ERR={rate_limited:'Claude is busy or you\'ve reached your limit. Try again in a little while.',session_expired:'Sign in to Claude again, then retry.',refused:'Claude couldn\'t critique this one. Try a different photo.',image_rejected:'That image couldn\'t be read. Try a JPEG.'};
+const off=()=>{$('ask').hidden=true;$('copy').hidden=false;$('best').hidden=true;say('Critiques aren\'t available in this view. Copy the question and paste it into a Claude chat with your photo.')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(question()+'\nTell me what works, the one change, how to reshoot it, and which edit sliders to move.');say('Copied. Paste it into a chat and attach the photo.')}catch{say('Copying was blocked. Try again from your browser.')}};
+$('stop').onclick=()=>ctl?.abort();
+async function thumb(){const c=fit(cur.src,200);return new Promise(r=>{const u=c.toDataURL('image/jpeg',.7);r(u.length<40000?u:'')})}
+$('ask').onclick=async()=>{if(!cur)return;if(!sample){say('Still connecting to Claude. Try again in a few seconds.');return}
+ const my=ctl=new AbortController(),c=cur,sc=$('scene').value,ph=phone,dr=drill,q=question()+SHAPE(dr!=null&&!!DR[dr][4]);$('ask').disabled=true;$('ask').textContent='Looking…';$('stop').hidden=false;say('Claude is studying your photo. This can take up to a minute.');
+ try{const r=clean(await sample.json(q,{images:[c.blob],modelTier:'complex',signal:my.signal}));if(my!==ctl||c!==cur)return;if(!r)throw{code:'invalid_json'};
+  rev=r;ov.crop=!!r.crop;overlay();result();say('Saved to your practice log.');
+  const doc={t:'r',at:Date.now(),phone:ph,scene:sc,skill:r.skill,fix:r.fix,scores:r.scores};if(dr!=null)doc.drill=dr;if(r.goal)doc.met=r.goal.met;if($('thumb').checked){const u=await thumb();if(u)doc.th=u}
+  put('r-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),doc);if(dr!=null&&r.goal?.met)put('d-'+dr,{t:'d',at:Date.now()});
+  $('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ catch(e){if(my!==ctl)return;const k=e?.code;if(k=='cancelled')say('Stopped.');else if(/not_granted|sampling_disabled|not_declared|capability|images_unavailable/.test(k))off();else say(ERR[k]||'That didn\'t go through. Try again.')}
+ finally{if(my===ctl){$('ask').disabled=false;$('ask').textContent='Critique this photo';$('stop').hidden=true}}};
+$('thumb').checked=ls.get('thumb',false);$('thumb').onchange=e=>ls.set('thumb',e.target.checked);
+
+/* check: compare */
+async function loadMany(fs){many=[];for(const f of fs){try{const im=await decode(f),src=fit(im,1024);many.push({f,src,blob:await jpg(src,.85),st:measure(src),note:''})}catch{}}
+ if(many.length<2)return many.length?load([many[0].f]):fail();rev=null;$('bestout').innerHTML='';drawMany();show('many')}
+function drawMany(win){const sh=Math.max(...many.map(m=>m.st.det));
+ $('cmp').innerHTML=many.map((m,i)=>`<figure><div class="photo"><div><canvas id="m${i}"></canvas><span class="tag${win==i?' win':''}">${win==i?'Best':i+1}</span></div></div><figcaption class="note">${m.st.det==sh?'<b>Sharpest.</b> ':''}${m.st.hi>3?`About ${Math.round(m.st.hi)}% blown out. `:''}${esc(m.note)}</figcaption><button class="ghost" data-m="${i}" style="justify-self:start">Check this one</button></figure>`).join('');
+ many.forEach((m,i)=>{const c=$('m'+i);c.width=m.src.width;c.height=m.src.height;c.getContext('2d').drawImage(m.src,0,0)})}
+$('cmp').onclick=e=>{const b=e.target.closest('[data-m]');if(b)load([many[+b.dataset.m].f])};
+$('stop2').onclick=()=>ctl2?.abort();
+$('best').onclick=async()=>{if(!sample)return;const lim=(await sample.limits().catch(()=>null))?.images?.maxCount||4,use=many.slice(0,lim),my=ctl2=new AbortController(),dr=drill;
+ $('best').disabled=true;$('stop2').hidden=false;$('msg2').textContent='Claude is comparing them…';
+ try{const r=await sample.json(`You are a photography teacher. These ${use.length} photos, numbered 1 to ${use.length} in the order attached, were taken on a ${PH[phone]}${$('scene').value!='other'?' of '+sceneName().toLowerCase():''}. Pick the strongest one and explain what makes it better, so the photographer learns to choose. Don't identify anyone or comment on anyone's looks.
+Reply with only JSON: {"best":1,"why":"max 35 words","notes":["max 15 words for photo 1","for photo 2"],"lesson":"one habit to take away, max 20 words"}`,{images:use.map(m=>m.blob),modelTier:'complex',signal:my.signal});
+  if(my!==ctl2)return;const b=Math.round(num(r?.best))-1;if(!(b>=0&&b<use.length))throw{code:'invalid_json'};
+  use.forEach((m,i)=>m.note=str(r.notes?.[i],160));drawMany(b);
+  $('bestout').innerHTML=`<h3>Why photo ${b+1}</h3><p style="margin:6px 0 12px">${esc(str(r.why,400))}</p>${r.lesson?`<p><b>Take away:</b> ${esc(str(r.lesson,200))}</p>`:''}`;
+  $('msg2').textContent='';if(dr!=null&&DR[dr][5])put('d-'+dr,{t:'d',at:Date.now()})}
+ catch(e){if(my!==ctl2)return;const k=e?.code;$('msg2').textContent=k=='cancelled'?'Stopped.':/not_granted|sampling_disabled|not_declared|capability|images_unavailable/.test(k)?'Comparing isn\'t available in this view.':ERR[k]||'That didn\'t go through. Try again.'}
+ finally{if(my===ctl2){$('best').disabled=false;$('stop2').hidden=true}}};
+
+/* drills */
+function setDrill(i){drill=i;$('dban').hidden=i==null;if(i!=null){$('dtxt').textContent=DR[i][5]?`Drill: ${DR[i][1]}. Add two to four photos of the same scene.`:`Drill: ${DR[i][1]}. Claude will check: ${DR[i][4]}`;if(!$('drop').hidden)$('dmsg').textContent=DR[i][2]}}
+$('dx').onclick=()=>setDrill(null);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;setDrill(+b.dataset.sub);location.hash='#check'});
+
+/* practice */
+const tick=(id,it,h,ps,extra='')=>`<li><input type="checkbox" id="${id}" ${it[id]?'checked':''}><div><label for="${id}">${h}</label>${ps.map(p=>`<p>${p}</p>`).join('')}</div>${extra}</li>`;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function lists(){const it=items(),act=document.activeElement?.id,done=DR.map((_,i)=>!!it['d-'+i]),n=done.filter(Boolean).length,nx=done.indexOf(false);
+ $('pt').textContent=n==0?'16 drills, ten minutes each':n==DR.length?'All 16 done. Start again with your weakest skill.':`${n} of ${DR.length} done`;
+ $('film').innerHTML=done.map((d,i)=>`<i class="${d?'d':i==nx?'n':''}"></i>`).join('');
+ const rs=Object.entries(it).filter(([,v])=>v&&v.t=='r').sort((a,b)=>(a[1].at||0)-(b[1].at||0)),scd=rs.filter(([,v])=>v.scores&&Object.keys(v.scores).length);
+ const sk=SKK.map(k=>{const v=scd.map(([,r])=>r.scores[k]).filter(Boolean);return{k,now:avg(v.slice(-5)),was:v.length>=8?avg(v.slice(-10,-5)):null}}),weak=sk.filter(s=>s.now!=null).sort((a,b)=>a.now-b.now)[0];
+ const di=weak&&n<DR.length?dIdx(weak.k):nx<0?0:nx,d=DR[di];
+ $('today').innerHTML=`<div><p><b>${weak?'Next drill, for your weakest skill':'Next drill'}</b></p><h2 style="margin:4px 0 10px">${d[1]}</h2><p>${d[2]}</p></div><div><p><b>When you look back:</b> ${d[3]}</p><button class="go" data-sub="${di}" style="margin-top:14px">${d[5]?'Add your four photos':'Check a photo from it'}</button></div>`;
+ $('drills').innerHTML=DR.map((d,i)=>tick('d-'+i,it,d[1],[d[2]],`<button class="ghost sub" data-sub="${i}">${d[5]?'Compare':'Check'}</button>`)).join('');
+ $('sut').textContent=`Set up the ${PH[phone]} once`;$('sul').innerHTML=SU[phone].map((s,i)=>tick(`s-${phone}-${i}`,it,s[0],[s[1]])).join('');
+ $('skills').innerHTML=!scd.length?'<p style="margin:12px 0">After your first critique, each skill gets a score out of 5 here, so you can see which one to work on.</p>':
+  `<ul class="bars">${sk.map(s=>`<li><span>${SK[s.k]}</span><span>${s.now!=null?`<b style="width:${s.now/5*100}%"></b>`:''}</span><span>${s.now!=null?s.now.toFixed(1):'–'}${s.was!=null?` <small>${s.now-s.was>=0?'+':''}${(s.now-s.was).toFixed(1)}</small>`:''}</span></li>`).join('')}</ul><p class="note mute">Average of your last five critiques${scd.length>=8?', with the change from the five before':''}.</p>${scd.length>=2?'<svg class="chart" id="chart" role="img" aria-label="Overall score for each critique, oldest to newest"></svg>':''}`;
+ chart(scd);
+ const last=rs.slice().reverse().slice(0,30);
+ $('trend').innerHTML=!rs.length?`<p style="margin:12px 0 16px">Each critique is listed here with the one change it asked for.</p><a class="btn go" href="#check">Check a photo</a>`:`<ul class="log">${last.map(([id,v])=>`<li>${typeof v.th=='string'&&v.th.startsWith('data:image/jpeg')?`<img src="${esc(v.th)}" alt="">`:'<span></span>'}<div><b>${esc(v.fix)}</b><p>${esc([SC.find(s=>s.k==v.scene)?.n||'Other',PH[v.phone]||'',v.drill!=null&&DR[v.drill]?DR[v.drill][1]+(v.met?' (passed)':''):'',new Date(+v.at||0).toLocaleDateString(undefined,{day:'numeric',month:'short'})].filter(Boolean).join(', '))}</p></div><button data-del="${esc(id)}">Remove</button></li>`).join('')}</ul>`;
+ if(act&&/^[ds]-/.test(act))$(act)?.focus({preventScroll:true})}
+let chartData=[];const ro=new ResizeObserver(()=>drawChart());
+function chart(scd){chartData=scd.map(([,r])=>avg(Object.values(r.scores)));const c=$('chart');if(c){ro.disconnect();ro.observe(c)}}
+function drawChart(){const c=$('chart');if(!c||chartData.length<2)return;const W=c.clientWidth,H=180,p=28,n=chartData.length,X=i=>p+i*(W-p-10)/(n-1),Y=v=>10+(5-v)*(H-40)/4;
+ const roll=chartData.map((_,i)=>avg(chartData.slice(Math.max(0,i-4),i+1)));
+ c.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ c.innerHTML=[1,3,5].map(v=>`<path d="M${p} ${Y(v)}H${W-10}" stroke="var(--line)"/><text x="${p-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`).join('')+chartData.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="var(--mute)"/>`).join('')+`<path d="${roll.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('')}" fill="none" stroke="var(--red)" stroke-width="3"/><text x="${W-10}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--mute)">Red line: average of the last five</text>`}
+document.addEventListener('change',e=>{const i=e.target.id;if(/^[ds]-/.test(i)&&e.target.type=='checkbox')put(i,e.target.checked?{t:i[0],at:Date.now()}:null)});
+$('trend').onclick=e=>{const b=e.target.closest('[data-del]');if(b)put(b.dataset.del,null)};
+
+/* phones */
+const lx=m=>Math.log(m/13)/Math.log(67/13)*100;
+$('lens').innerHTML=PK.map(p=>`<div><h3>${PH[p]}</h3><div class="ax">${LENS[p].map(([m,z,t,c])=>`<span class="${c?'c':''}" style="left:${lx(m)}%"><i></i><b>${z}</b>${{'Ultra-wide and macro':'Ultra-wide','Main, best in the dark':'Main','Crop of main':'Crop','Telephoto':'Tele','48 MP main':'Main'}[t]||t}</span>`).join('')}</div><p>${{s:'The only one with a real zoom lens. Take it for portraits, sunsets and anything far away.',i:'Two lenses and no zoom. Walk closer instead of zooming past 1x, and keep it at 1x when light is low.',i16:'A 48 MP main camera with a sharp 2x, and an ultra-wide that also does macro. The best all-rounder of the three.'}[p]}</p></div>`).join('');
+$('ptab').innerHTML=SC.map(s=>`<tr><td>${s.n}</td>${PK.map(p=>`<td class="${s.r[p]==3?'b':''}">${RT[s.r[p]]}</td>`).join('')}</tr>`).join('');
+
+/* shell */
+function setPhone(p){phone=p;ls.set('phone',p);for(const b of document.querySelectorAll('.seg [data-p]'))b.setAttribute('aria-pressed',b.dataset.p==p);$('side').innerHTML=SIDE[p];shoot();lists()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)setPhone(b.dataset.p)});
+const VW=['shoot','check','practice','light','phones'];
+function route(j){let h=location.hash.slice(1);if(h=='setup')h='phones';const v=VW.includes(h)?h:'shoot';VW.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v=='light')light();if(v=='practice')requestAnimationFrame(drawChart);if(j)scrollTo(0,0)}
+addEventListener('hashchange',()=>route(1));
+setPhone(phone);route();$('chips').scrollLeft=$('c-'+scene).offsetLeft-$('chips').offsetLeft-12;
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({intent:$('intent').value,sc:$('scene').value,drill}));
+const back=d=>{if(d?.intent)$('intent').value=d.intent;if(d?.sc)$('scene').value=d.sc;if(Number.isInteger(d?.drill)&&DR[d.drill])setDrill(d.drill)};hot?.ready?hot.ready(back):back(hot?.data);
+(async()=>{const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):null;
+ (async()=>{sample=await use('sample');const l=sample&&await sample.limits().catch(()=>null);if(!l?.images){sample=null;off()}})();
+ (async()=>{dl=window.claude?await use('downloads'):{save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3);return{status:'saved'}}};$('save').hidden=!dl||!editing})();
+ const[db,user]=await Promise.all([use('db'),use('user')]),id=await user?.id?.();if(!db||!id)return;
+ const path='data/users/'+id;db.collection(path).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());server=o;lists();if(!col&&!s.metadata?.fromCache){col={db,path};flush()}},e=>console.warn('Sync is off',e))})();
+}
+</script>
+</body>
+</html>
