@@ -25,6 +25,10 @@ Then open http://localhost:8000.
 
 Claude critiques, comparing photos and syncing practice between devices need the Claude artifact runtime (`window.claude`), so they work when the page is opened as a Claude artifact. Opened anywhere else, everything else still works. Practice progress is kept in the browser, and the critique button becomes "Copy the question", which you can paste into a Claude chat with your photo.
 
+## Deploying to Netlify
+
+Connect this repository in Netlify (Add new project → Import an existing project → GitHub). `netlify.toml` sets the publish directory to the repository root with no build command, so the defaults are already right. Every push to `main` redeploys the site.
+
 ## Privacy
 
 Photos are analysed in the browser. A critique sends a resized copy, re-encoded without location data. Saved edits are re-encoded too, so they carry no location data. The practice log stores the advice and scores, plus a small thumbnail only if you turn that on.
